@@ -17,7 +17,7 @@
     --accent: #4f7dff;
     --on-accent: #ffffff;
     --danger: #ffffff;
-    --ok: #d6d6d6;
+    --ok: #34d058;
     --r: 20px;
     --nav-h: 76px;
   }
@@ -423,7 +423,7 @@
         return `<button class="model" data-sub="${esc(sr)}">
           <span class="av">${pic(av)}</span>
           <span class="mt"><div class="mn">${esc(sr)}</div>
-            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? inStock + " в наявності" : "під замовлення"}</div></span>
+            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${inStock} в наявності</span>` : "під замовлення"}</div></span>
           <span class="arr">›</span></button>`;
       }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
       return;
