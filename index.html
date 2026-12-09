@@ -80,6 +80,10 @@
     display: flex; flex-direction: column; gap: 10px; min-height: 104px; }
   .tile .ic { filter: grayscale(1); width: 46px; height: 46px; border-radius: 14px; background: #000; display: flex; align-items: center; justify-content: center; font-size: 24px;
     box-shadow: inset 0 0 0 1px var(--line); }
+  .tile .ic.photo { filter: none; width: 100%; height: 120px; border-radius: 14px; overflow: hidden;
+    background: radial-gradient(60% 70% at 50% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(#1c1c1c, #080808); }
+  .tile .ic.photo img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+  .tile.wide .ic.photo { width: 96px; height: 72px; }
   .tile .t { font-weight: 700; font-size: 16px; }
   .tile .c { color: var(--hint); font-size: 12px; }
   .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; }
@@ -347,6 +351,7 @@
         <div class="row"><div class="price">${sale ? `<span class="old">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>${controls(p)}</div>
       </div></div>`;
   }
+  const isImg = (v) => typeof v === "string" && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
   const plural = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "товар" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "товари" : "товарів"; };
   const emptyBox = (e, t) => `<div class="empty"><div class="e">${e}</div>${t}</div>`;
 
@@ -376,7 +381,7 @@
     const n = (c) => PRODUCTS.filter((p) => p.category === c).length;
     $("tiles").innerHTML = CATS.map((c, i) => `
       <button class="tile ${CATS.length % 2 && i === CATS.length - 1 ? "wide" : ""}" data-cat="${esc(c)}">
-        <span class="ic">${ICONS[c] || "🛍"}</span><span class="t">${esc(c)}</span><span class="c">${n(c)} ${plural(n(c))}</span>
+        ${isImg(ICONS[c]) ? `<span class="ic photo"><img src="${esc(ICONS[c])}" alt=""></span>` : `<span class="ic">${ICONS[c] || "🛍"}</span>`}<span class="t">${esc(c)}</span><span class="c">${n(c)} ${plural(n(c))}</span>
       </button>`).join("");
     const hits = PRODUCTS.filter((p) => p.hit);
     const list = hits.length ? hits : PRODUCTS.slice(0, 8);

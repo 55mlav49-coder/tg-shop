@@ -18,14 +18,15 @@ const SHOP = {
 // Категории: порядок = порядок в магазине. Добавили новую — она сразу появится.
 const CATEGORIES = ["iPhone", "iPad", "Mac", "AirPods", "Apple Watch", "Аксесуари"];
 
-// Иконки категорий (эмодзи или имя файла картинки)
+// Картинки категорий: эмодзи ИЛИ имя файла фото, загруженного на GitHub
+//   например  "iPhone": "cat-iphone.png",
 const CATEGORY_ICONS = {
-  "iPhone": "📱",
-  "iPad": "📲",
-  "Mac": "💻",
-  "AirPods": "🎧",
-  "Apple Watch": "⌚",
-  "Аксесуари": "🔌",
+  "iPhone": "cat-iphone.png",
+  "iPad": "cat-ipad.png",
+  "Mac": "cat-mac.png",
+  "AirPods": "cat-airpods.png",
+  "Apple Watch": "cat-watch.png",
+  "Аксесуари": "cat-acc.png",
 };
 
 // Баннеры на главной (листаются сами)
