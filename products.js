@@ -30,11 +30,13 @@ const CATEGORY_ICONS = {
 };
 
 // Баннеры на главной (листаются сами)
-//   go: "catalog"  или  category: "iPhone"  или  productId: 1
+//   image: "файл.png"      — фото товара справа (лучше на прозрачном фоне)
+//   background: "файл.jpg" — фото на весь баннер (вместо image)
+//   go: "catalog"  или  category: "iPhone"  или  productId: 1 — куда ведёт кнопка
 const BANNERS = [
-  { title: "iPhone 16 Pro", text: "Титан. Камера 48 Мп. Знижка до −10%", button: "Обрати", emoji: "📱", category: "iPhone", image: "" },
-  { title: "MacBook Air M3", text: "Легкий, тихий, до 18 годин роботи", button: "Детальніше", emoji: "💻", productId: 7, image: "" },
-  { title: "Оплата частинами", text: "Без переплат. Оформлення за 5 хвилин", button: "Написати", emoji: "💳", go: "catalog", image: "" },
+  { title: "iPhone 16 Pro", text: "Титан. Камера 48 Мп. Знижка до −10%", button: "Обрати", emoji: "📱", category: "iPhone", image: "cat-iphone.png" },
+  { title: "MacBook Air M3", text: "Легкий, тихий, до 18 годин роботи", button: "Детальніше", emoji: "💻", productId: 7, image: "cat-mac.png" },
+  { title: "Оплата частинами", text: "Без переплат. Оформлення за 5 хвилин", button: "Написати", emoji: "💳", link: "https://t.me/knopkastoree", image: "banner-pay.png" },
 ];
 
 // ============================================================
