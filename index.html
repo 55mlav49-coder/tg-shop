@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Магазин</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="products.js"></script>
+<script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>');</script>
 <style>
   :root {
     --bg: #000000;
@@ -124,9 +124,21 @@
   /* ---------- catalog ---------- */
   .search { width: 100%; border: 1px solid var(--line); outline: 0; background: var(--card); border-radius: 16px; padding: 13px 16px; font-size: 15px; }
   .search::placeholder { color: var(--hint); }
-  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 14px; padding: 0 16px; scrollbar-width: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
   .chip { white-space: nowrap; background: var(--card); border: 1px solid var(--line); padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; }
   .chip.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .models { display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1; }
+  .model { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px 10px 10px; text-align: left; width: 100%; }
+  .model .av { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+  .model .av .pic { height: 100%; font-size: 32px; }
+  .model .av .pic img { padding: 4px; }
+  .model .mt { flex: 1; min-width: 0; }
+  .model .mn { font-weight: 800; font-size: 16px; }
+  .model .ms { color: var(--hint); font-size: 13px; margin-top: 3px; }
+  .model .arr { color: var(--hint); font-size: 22px; }
+  .mhead { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .mhead button { width: 38px; height: 38px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 18px; flex-shrink: 0; }
+  .mhead .t { font-size: 19px; font-weight: 800; }
   .empty { text-align: center; color: var(--hint); padding: 50px 20px; grid-column: 1 / -1; line-height: 1.5; }
   .empty .e { font-size: 48px; margin-bottom: 10px; }
 
@@ -226,6 +238,7 @@
       <div class="h"><h2>Каталог</h2></div>
       <input class="search" id="search" type="search" placeholder="🔍  Пошук товару">
       <div class="chips" id="chips"></div>
+      <div id="modelHead" class="hide"></div>
       <div class="grid" id="grid"></div>
     </section>
   </div>
@@ -310,7 +323,7 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let cart = load("cart", {}), favs = load("favs", []);
-  let tab = "home", cat = "Усі", query = "", sheet = null, sheetArg = null, delivery = "Нова Пошта";
+  let tab = "home", cat = "Усі", sub = "Усі", query = "", sheet = null, sheetArg = null, delivery = "Нова Пошта";
   let form = { name: "", phone: "", city: "", comment: "" };
 
   const items = () => Object.entries(cart).map(([id, q]) => ({ p: byId(+id), q })).filter((x) => x.p);
@@ -396,7 +409,28 @@
   // ---------- catalog / fav / info ----------
   function renderCatalog() {
     $("chips").innerHTML = ["Усі", ...CATS].map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
-    const list = PRODUCTS.filter((p) => (cat === "Усі" || p.category === cat) &&
+    const inCat = PRODUCTS.filter((p) => cat === "Усі" || p.category === cat);
+    const series = cat === "Усі" ? [] : [...new Set(inCat.map((p) => p.series).filter(Boolean))];
+    if (!series.includes(sub)) sub = "Усі";
+    // список моделей с аватарками
+    if (series.length && sub === "Усі" && !query) {
+      $("modelHead").classList.add("hide");
+      $("grid").innerHTML = `<div class="models">` + series.map((sr) => {
+        const ps = inCat.filter((p) => p.series === sr);
+        const prices = ps.map((p) => p.price).filter((x) => x != null);
+        const av = (typeof MODEL_IMAGES !== "undefined" && MODEL_IMAGES[sr]) ? { image: MODEL_IMAGES[sr] } : ps.find((p) => imgs(p).length) || ps[0];
+        const inStock = ps.filter((p) => p.inStock !== false).length;
+        return `<button class="model" data-sub="${esc(sr)}">
+          <span class="av">${pic(av)}</span>
+          <span class="mt"><div class="mn">${esc(sr)}</div>
+            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? inStock + " в наявності" : "під замовлення"}</div></span>
+          <span class="arr">›</span></button>`;
+      }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
+      return;
+    }
+    $("modelHead").classList.toggle("hide", sub === "Усі");
+    $("modelHead").innerHTML = sub === "Усі" ? "" : `<div class="mhead"><button data-sub="Усі">‹</button><span class="t">${esc(sub)}</span></div>`;
+    const list = inCat.filter((p) => (sub === "Усі" || p.series === sub) &&
       (!query || `${p.name} ${p.specs} ${p.description}`.toLowerCase().includes(query)));
     $("grid").innerHTML = list.length ? list.map(card).join("") : emptyBox("🔍", "Нічого не знайдено");
   }
@@ -416,7 +450,7 @@
     tab = t; haptic();
     ["home", "catalog", "fav", "info"].forEach((p) => $("page-" + p).classList.toggle("hide", p !== t));
     document.querySelectorAll("nav [data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
-    window.scrollTo(0, 0); refresh();
+    window.scrollTo(0, 0); refresh(); updBack();
   }
 
   // ---------- sheet ----------
@@ -430,9 +464,10 @@
   function closeSheet() {
     if (sheet === "checkout") readForm();
     sheet = null; $("overlay").classList.remove("on"); $("sheet").classList.remove("on");
-    if (tg) tg.BackButton.hide();
+    updBack();
   }
-  const back = () => (sheet === "checkout" ? openSheet("cart") : closeSheet());
+  const back = () => (sheet === "checkout" ? openSheet("cart") : sheet ? closeSheet() : (sub !== "Усі" ? (sub = "Усі", renderCatalog(), updBack()) : null));
+  const updBack = () => { if (!tg) return; (sheet || (tab === "catalog" && sub !== "Усі")) ? tg.BackButton.show() : tg.BackButton.hide(); };
   $("overlay").onclick = closeSheet;
   if (tg) tg.BackButton.onClick(back);
 
@@ -515,7 +550,7 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-banner],[data-seg],[data-act]");
+    const t = e.target.closest("[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
     if (!t) return;
     const d = t.dataset;
     if (d.add) { e.stopPropagation(); return setQty(+d.add, 1); }
@@ -525,8 +560,9 @@
     if (d.open) return openSheet("product", +d.open);
     if (d.tab) return go(d.tab);
     if (d.go) return go(d.go);
-    if (d.cat) { cat = d.cat; return go("catalog"); }
-    if (d.chip) { cat = d.chip; haptic(); return renderCatalog(); }
+    if (d.cat) { cat = d.cat; sub = "Усі"; return go("catalog"); }
+    if (d.chip) { cat = d.chip; sub = "Усі"; haptic(); return renderCatalog(); }
+    if (d.sub) { sub = d.sub; haptic(); window.scrollTo(0, 0); renderCatalog(); return updBack(); }
     if (d.banner) return bannerAction(BNS[+d.banner]);
     if (d.seg) { readForm(); delivery = d.seg; haptic(); return renderSheet(); }
     if (d.act === "checkout") return openSheet("checkout");
