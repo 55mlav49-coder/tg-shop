@@ -34,9 +34,11 @@ const CATEGORY_ICONS = {
 //   background: "файл.jpg" — фото на весь баннер (вместо image)
 //   go: "catalog"  или  category: "iPhone"  или  productId: 1 — куда ведёт кнопка
 const BANNERS = [
-  { title: "iPhone 16 Pro", text: "Титан. Камера 48 Мп. Знижка до −10%", button: "Обрати", emoji: "📱", category: "iPhone", image: "cat-iphone.png" },
-  { title: "MacBook Air M3", text: "Легкий, тихий, до 18 годин роботи", button: "Детальніше", emoji: "💻", productId: 7, image: "cat-mac.png" },
-  { title: "Оплата частинами", text: "Без переплат. Оформлення за 5 хвилин", button: "Написати", emoji: "💳", link: "https://t.me/knopkastoree", image: "banner-pay.png" },
+  { title: "iPhone", text: "Knopka Store —\nКупуй в дотик\nОфіційна гарантія", button: "Обрати", category: "iPhone", image: "cat-iphone.png" },
+  { title: "MacBook", text: "Knopka Store —\nКупуй в дотик\nОфіційна гарантія", button: "Обрати", category: "Mac", image: "cat-mac.png" },
+  { title: "Apple Watch", text: "Knopka Store —\nКупуй в дотик\nОфіційна гарантія", button: "Обрати", category: "Apple Watch", image: "cat-watch.png" },
+  { title: "Trade-in", text: "Старий — у залік нового.\nЯк оцінили — так і буде.\nБез підводних каменів.", button: "Оцінити", link: "https://t.me/knopkastoree?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%86%D1%96%D0%BD%D0%B8%D1%82%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%20%D0%BF%D0%BE%20Trade-in", image: "banner-tradein.png" },
+  { title: "Оплата частинами", text: "Без переплат. Оформлення за 5 хвилин", button: "Написати", link: "https://t.me/knopkastoree", image: "banner-pay.png" },
 ];
 
 // ============================================================
