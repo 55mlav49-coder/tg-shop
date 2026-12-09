@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Магазин</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="products.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --bg2: var(--tg-theme-secondary-bg-color, #f2f3f5);
+    --text: var(--tg-theme-text-color, #111111);
+    --hint: var(--tg-theme-hint-color, #8a8f98);
+    --accent: var(--tg-theme-button-color, #2481cc);
+    --accent-text: var(--tg-theme-button-text-color, #ffffff);
+    --danger: #e5484d;
+    --ok: #30a46c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg2); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { padding-bottom: 90px; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  input, textarea { font: inherit; color: var(--text); }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg2); padding: 12px 14px 8px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .top h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  .cart-btn { position: relative; background: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 18px; }
+  .badge { position: absolute; top: -5px; right: -5px; background: var(--accent); color: var(--accent-text);
+    font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px;
+    display: none; align-items: center; justify-content: center; padding: 0 5px; }
+  .search { width: 100%; border: 0; outline: 0; background: var(--bg); border-radius: 12px; padding: 11px 14px; font-size: 15px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; background: var(--bg); padding: 7px 14px; border-radius: 20px; font-size: 14px; }
+  .chip.active { background: var(--accent); color: var(--accent-text); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 6px 14px; }
+  .card { background: var(--bg); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .pic { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 56px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg)), var(--bg2)); position: relative; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .sale { position: absolute; top: 8px; left: 8px; background: var(--danger); color: #fff; font-size: 11px;
+    font-weight: 700; padding: 3px 7px; border-radius: 8px; }
+  .info { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .name { font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .specs { font-size: 12px; color: var(--hint); }
+  .stock { font-size: 11px; font-weight: 600; }
+  .stock.in { color: var(--ok); } .stock.out { color: var(--hint); }
+  .price-row { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .price { font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .old { font-size: 12px; color: var(--hint); text-decoration: line-through; display: block; font-weight: 400; }
+  .add { background: var(--accent); color: var(--accent-text); border-radius: 10px; width: 34px; height: 34px; font-size: 20px; flex-shrink: 0; }
+  .qty { display: flex; align-items: center; gap: 6px; background: var(--bg2); border-radius: 10px; }
+  .qty button { width: 30px; height: 32px; font-size: 18px; color: var(--accent); }
+  .qty span { min-width: 16px; text-align: center; font-weight: 600; font-size: 14px; }
+  .empty { text-align: center; color: var(--hint); padding: 50px 20px; }
+
+  /* Bottom sheet */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: none; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg);
+    border-radius: 20px 20px 0 0; max-height: 92vh; overflow-y: auto; transform: translateY(100%);
+    transition: transform .25s ease; padding: 0 16px 100px; }
+  .sheet.open { transform: translateY(0); }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--hint); opacity: .4; margin: 10px auto 14px; }
+  .sheet h2 { margin: 0 0 12px; font-size: 20px; }
+  .sheet .pic { border-radius: var(--radius); font-size: 90px; margin-bottom: 14px; }
+  .desc { color: var(--text); opacity: .85; font-size: 15px; line-height: 1.45; margin: 10px 0 16px; }
+  .big-price { font-size: 24px; font-weight: 800; }
+
+  .line { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg2); }
+  .line .mini { width: 48px; height: 48px; border-radius: 10px; background: var(--bg2); display: flex;
+    align-items: center; justify-content: center; font-size: 26px; overflow: hidden; flex-shrink: 0; }
+  .line .mini img { width: 100%; height: 100%; object-fit: cover; }
+  .line .t { flex: 1; min-width: 0; }
+  .line .t div:first-child { font-weight: 600; font-size: 14px; }
+  .line .t div:last-child { color: var(--hint); font-size: 13px; }
+  .total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; padding: 14px 0; }
+  .note { font-size: 13px; color: var(--hint); margin-bottom: 10px; }
+
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; color: var(--hint); margin-bottom: 5px; }
+  .field input, .field textarea { width: 100%; border: 0; outline: 0; background: var(--bg2); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .field textarea { resize: none; height: 70px; }
+  .field.err input { box-shadow: 0 0 0 2px var(--danger); }
+  .seg { display: flex; background: var(--bg2); border-radius: 12px; padding: 3px; gap: 3px; }
+  .seg button { flex: 1; padding: 9px 6px; border-radius: 10px; font-size: 13px; }
+  .seg button.active { background: var(--bg); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  /* Fallback button (outside Telegram) */
+  .fab { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 30; background: var(--accent);
+    color: var(--accent-text); border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 600; display: none; }
+  .done { text-align: center; padding: 30px 10px; }
+  .done .ic { font-size: 64px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <h1 id="shopName">Магазин</h1>
+    <button class="cart-btn" id="cartBtn">🛒<span class="badge" id="badge">0</span></button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="🔍  Пошук товару">
+  <div class="chips" id="chips"></div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+
+<button class="fab" id="fab"></button>
+
+<script>
+(() => {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const inTG = !!(tg && tg.initData !== undefined && tg.platform && tg.platform !== "unknown");
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const $ = (id) => document.getElementById(id);
+  const cur = SHOP.currency;
+  const fmt = (n) => n.toLocaleString("uk-UA").replace(/,/g, " ") + " " + cur;
+  const priceText = (p) => p.price == null ? "Ціна в ЛС" : fmt(p.price);
+  const byId = (id) => PRODUCTS.find((p) => p.id === id);
+  const haptic = (t = "light") => { try { tg && tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
+  const picHTML = (p) => p.image ? `<img src="${p.image}" alt="" loading="lazy">` : p.emoji || "📦";
+
+  $("shopName").textContent = SHOP.name;
+  document.title = SHOP.name;
+
+  // ---------- state ----------
+  let cart = {};          // id -> qty
+  let category = "Усі";
+  let query = "";
+  let view = null;        // null | 'product' | 'cart' | 'checkout'
+  let delivery = "Нова Пошта";
+  try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) {}
+  const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {} };
+
+  const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const cartItems = () => Object.entries(cart).map(([id, q]) => ({ p: byId(+id), q })).filter((x) => x.p);
+  const cartTotal = () => cartItems().reduce((s, { p, q }) => s + (p.price || 0) * q, 0);
+  const hasAskPrice = () => cartItems().some(({ p }) => p.price == null);
+
+  function setQty(id, q) {
+    if (q <= 0) delete cart[id]; else cart[id] = q;
+    save(); haptic(); renderGrid(); updateCartUI();
+    if (view === "cart") renderCart();
+    if (view === "product") renderProduct(id);
+  }
+
+  // ---------- catalog ----------
+  function renderChips() {
+    $("chips").innerHTML = ["Усі", ...CATEGORIES].map((c) =>
+      `<button class="chip ${c === category ? "active" : ""}" data-c="${c}">${c}</button>`).join("");
+  }
+  $("chips").onclick = (e) => {
+    const c = e.target.dataset.c; if (!c) return;
+    category = c; haptic(); renderChips(); renderGrid();
+  };
+  $("search").oninput = (e) => { query = e.target.value.trim().toLowerCase(); renderGrid(); };
+
+  function controls(p) {
+    const q = cart[p.id] || 0;
+    if (!q) return `<button class="add" data-add="${p.id}">+</button>`;
+    return `<div class="qty"><button data-minus="${p.id}">−</button><span>${q}</span><button data-plus="${p.id}">+</button></div>`;
+  }
+
+  function renderGrid() {
+    const list = PRODUCTS.filter((p) =>
+      (category === "Усі" || p.category === category) &&
+      (!query || (p.name + " " + p.specs).toLowerCase().includes(query)));
+    if (!list.length) { $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">Нічого не знайдено 🤷</div>`; return; }
+    $("grid").innerHTML = list.map((p) => `
+      <div class="card" data-open="${p.id}">
+        <div class="pic">${picHTML(p)}${p.oldPrice && p.price ? `<span class="sale">−${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ""}</div>
+        <div class="info">
+          <div class="name">${p.name}</div>
+          <div class="specs">${p.specs || ""}</div>
+          <div class="stock ${p.inStock ? "in" : "out"}">${p.inStock ? "● В наявності" : "○ Під замовлення"}</div>
+          <div class="price-row">
+            <div class="price">${p.oldPrice && p.price ? `<span class="old">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>
+            ${controls(p)}
+          </div>
+        </div>
+      </div>`).join("");
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-add],[data-plus],[data-minus],[data-open],[data-seg]");
+    if (!t) return;
+    if (t.dataset.add) { e.stopPropagation(); setQty(+t.dataset.add, 1); return; }
+    if (t.dataset.plus) { e.stopPropagation(); setQty(+t.dataset.plus, (cart[t.dataset.plus] || 0) + 1); return; }
+    if (t.dataset.minus) { e.stopPropagation(); setQty(+t.dataset.minus, (cart[t.dataset.minus] || 0) - 1); return; }
+    if (t.dataset.seg) { delivery = t.dataset.seg; haptic(); renderCheckout(true); return; }
+    if (t.dataset.open) openSheet("product", +t.dataset.open);
+  });
+
+  // ---------- sheet ----------
+  function openSheet(v, arg) {
+    view = v;
+    if (v === "product") renderProduct(arg);
+    if (v === "cart") renderCart();
+    if (v === "checkout") renderCheckout();
+    $("overlay").style.display = "block";
+    requestAnimationFrame(() => $("sheet").classList.add("open"));
+    if (tg) tg.BackButton.show();
+    updateCartUI();
+  }
+  function closeSheet() {
+    view = null;
+    $("sheet").classList.remove("open");
+    $("overlay").style.display = "none";
+    if (tg) tg.BackButton.hide();
+    updateCartUI();
+  }
+  function back() {
+    if (view === "checkout") openSheet("cart"); else closeSheet();
+  }
+  $("overlay").onclick = closeSheet;
+  if (tg) tg.BackButton.onClick(back);
+
+  function renderProduct(id) {
+    const p = byId(id);
+    $("sheetBody").innerHTML = `
+      <div class="pic">${picHTML(p)}</div>
+      <h2>${p.name}</h2>
+      <div class="specs">${p.specs || ""}</div>
+      <div class="stock ${p.inStock ? "in" : "out"}" style="margin-top:6px">${p.inStock ? "● В наявності" : "○ Під замовлення"}</div>
+      <div class="desc">${p.description || ""}</div>
+      <div class="price-row">
+        <div class="big-price">${p.oldPrice && p.price ? `<span class="old" style="font-size:14px">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>
+        ${controls(p)}
+      </div>`;
+  }
+
+  function renderCart() {
+    const items = cartItems();
+    if (!items.length) {
+      $("sheetBody").innerHTML = `<h2>Кошик</h2><div class="empty">Кошик порожній 🛒<br><br>Додайте товари з каталогу</div>`;
+      return;
+    }
+    $("sheetBody").innerHTML = `<h2>Кошик</h2>` + items.map(({ p, q }) => `
+      <div class="line">
+        <div class="mini">${picHTML(p)}</div>
+        <div class="t"><div>${p.name}</div><div>${priceText(p)}</div></div>
+        <div class="qty"><button data-minus="${p.id}">−</button><span>${q}</span><button data-plus="${p.id}">+</button></div>
+      </div>`).join("") + `
+      <div class="total"><span>Разом</span><span>${fmt(cartTotal())}${hasAskPrice() ? " +" : ""}</span></div>
+      ${hasAskPrice() ? `<div class="note">* Для частини товарів ціну уточнить менеджер</div>` : ""}`;
+  }
+
+  let form = { name: "", phone: "", city: "", comment: "" };
+  function renderCheckout(keep) {
+    if (keep) readForm();
+    if (!form.name && tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const u = tg.initDataUnsafe.user; form.name = [u.first_name, u.last_name].filter(Boolean).join(" ");
+    }
+    $("sheetBody").innerHTML = `
+      <h2>Оформлення</h2>
+      <div class="field" id="f-name"><label>Ім'я *</label><input id="i-name" value="${form.name}" autocomplete="name"></div>
+      <div class="field" id="f-phone"><label>Телефон *</label><input id="i-phone" type="tel" placeholder="+380" value="${form.phone}" autocomplete="tel"></div>
+      <div class="field"><label>Доставка</label>
+        <div class="seg">${["Нова Пошта", "Самовивіз", "Кур'єр"].map((d) =>
+          `<button data-seg="${d}" class="${d === delivery ? "active" : ""}">${d}</button>`).join("")}</div></div>
+      ${delivery !== "Самовивіз" ? `<div class="field"><label>Місто, відділення / адреса</label><input id="i-city" value="${form.city}"></div>` : ""}
+      <div class="field"><label>Коментар</label><textarea id="i-comment" placeholder="Колір, пам'ять, питання...">${form.comment}</textarea></div>
+      <div class="total"><span>До сплати</span><span>${fmt(cartTotal())}${hasAskPrice() ? " +" : ""}</span></div>
+      <div class="note">Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
+  }
+  function readForm() {
+    const v = (id) => ($(id) ? $(id).value.trim() : "");
+    form = { name: v("i-name"), phone: v("i-phone"), city: v("i-city") || form.city, comment: v("i-comment") };
+  }
+
+  function submitOrder() {
+    readForm();
+    let ok = true;
+    $("f-name").classList.toggle("err", !form.name); if (!form.name) ok = false;
+    const phoneOk = form.phone.replace(/\D/g, "").length >= 9;
+    $("f-phone").classList.toggle("err", !phoneOk); if (!phoneOk) ok = false;
+    if (!ok) { try { tg && tg.HapticFeedback.notificationOccurred("error"); } catch (e) {} return; }
+
+    const order = {
+      items: cartItems().map(({ p, q }) => [p.id, p.name, q, p.price]),
+      total: cartTotal(),
+      name: form.name, phone: form.phone, delivery,
+      city: delivery === "Самовивіз" ? "" : form.city,
+      comment: form.comment,
+    };
+
+    // sendData работает, только когда магазин открыт reply-кнопкой бота (тогда initData пустой)
+    if (inTG && !tg.initData) {
+      try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
+      cart = {}; save();
+      tg.sendData(JSON.stringify(order));   // бот получит заказ, окно закроется
+      return;
+    }
+    // Вне Telegram: открыть чат с менеджером с текстом заказа
+    const text = `Замовлення:\n` + order.items.map((i) => `• ${i[1]} × ${i[2]}`).join("\n") +
+      `\nРазом: ${fmt(order.total)}\n${order.name}, ${order.phone}\n${order.delivery} ${order.city}\n${order.comment}`;
+    const link = `https://t.me/${SHOP.managerUsername}?text=${encodeURIComponent(text)}`;
+    if (inTG) tg.openTelegramLink(link); else window.open(link, "_blank");
+    cart = {}; save(); renderGrid();
+    $("sheetBody").innerHTML = `<div class="done"><div class="ic">✅</div><h2>Дякуємо!</h2><div class="note">Надішліть повідомлення менеджеру в чаті, що відкрився.</div></div>`;
+    view = "done"; updateCartUI();
+  }
+
+  // ---------- main button ----------
+  function mainAction() {
+    if (view === "checkout") submitOrder();
+    else if (view === "cart") { if (cartCount()) openSheet("checkout"); }
+    else openSheet("cart");
+  }
+  function updateCartUI() {
+    const n = cartCount();
+    $("badge").style.display = n ? "flex" : "none";
+    $("badge").textContent = n;
+
+    let label = "", show = false;
+    if (view === "checkout") { label = "Підтвердити замовлення"; show = true; }
+    else if (view === "cart") { label = n ? `Оформити • ${fmt(cartTotal())}${hasAskPrice() ? "+" : ""}` : ""; show = !!n; }
+    else if (view === "done") { show = false; }
+    else { label = `Кошик • ${n} шт • ${fmt(cartTotal())}${hasAskPrice() ? "+" : ""}`; show = !!n; }
+
+    if (inTG) {
+      tg.MainButton.setText(label || " ");
+      show ? tg.MainButton.show() : tg.MainButton.hide();
+    } else {
+      $("fab").textContent = label;
+      $("fab").style.display = show ? "block" : "none";
+    }
+  }
+  if (inTG) tg.MainButton.onClick(mainAction);
+  $("fab").onclick = mainAction;
+  $("cartBtn").onclick = () => openSheet("cart");
+
+  renderChips(); renderGrid(); updateCartUI();
+})();
+</script>
+</body>
+</html>
