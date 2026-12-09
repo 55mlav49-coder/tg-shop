@@ -226,10 +226,7 @@
       <div class="h"><h2>Хіти продажу</h2><button data-go="catalog">Усі</button></div>
       <div class="hscroll" id="hits"></div>
     </section>
-    <section id="newSec">
-      <div class="h"><h2>Новинки</h2><button data-go="catalog">Усі</button></div>
-      <div class="hscroll" id="news"></div>
-    </section>
+    <div id="newSec" class="hide"><div id="news"></div></div>
   </div>
 
   <!-- КАТАЛОГ -->
@@ -402,7 +399,7 @@
     const list = hits.length ? hits : PRODUCTS.slice(0, 8);
     $("hits").innerHTML = list.map(card).join("");
     const news = PRODUCTS.filter((p) => p.isNew);
-    $("newSec").classList.toggle("hide", !news.length);
+    $("newSec").classList.add("hide");
     $("news").innerHTML = news.map(card).join("");
   }
 
