@@ -1,110 +1,72 @@
 // ============================================================
-//  КАТАЛОГ ТОВАРОВ — редактируйте только этот файл
-// ============================================================
-//  id        — уникальный номер (любое число, не повторять)
-//  category  — категория (должна совпадать с одной из CATEGORIES)
-//  name      — название
-//  price     — цена числом (без пробелов). null = "Ціна в ЛС"
-//  oldPrice  — старая цена (для скидки) или null
-//  image     — ссылка на фото (https://...) или "" — тогда покажется эмодзи
-//  emoji     — запасная картинка, если нет фото
-//  specs     — коротко характеристики (видно в карточке)
-//  description — подробное описание (видно при открытии товара)
-//  inStock   — true = в наличии, false = под заказ
+//  НАСТРОЙКИ МАГАЗИНА И КАТАЛОГ — редактируйте только этот файл
 // ============================================================
 
 const SHOP = {
-  name: "KN Store",
+  name: "Knopka Store",
+  logoWide: "logo.png",        // логотип в шапке (белый, прозрачный фон)
+  logo: "icon.png",            // маленький значок
+  accent: "#ffffff",           // главный цвет кнопок (белый = чёрно-белый дизайн)
   currency: "₴",
-  // Ваш Telegram для кнопки "Написати менеджеру" (без @)
-  managerUsername: "your_username",
+  managerUsername: "knopkastoree",   // ваш Telegram без @
+  about: "Оригінальна техніка Apple з гарантією.\nПеревірка перед відправкою.",
+  delivery: "Нова Пошта по всій Україні — 1–2 дні.\nСамовивіз у Києві.",
+  payment: "Готівка, карта, накладений платіж.\nОплата частинами.",
+  schedule: "Щодня 10:00 – 20:00",
 };
 
-const CATEGORIES = ["Телефони", "Ноутбуки", "Аксесуари"];
+// Категории: порядок = порядок в магазине. Добавили новую — она сразу появится.
+const CATEGORIES = ["iPhone", "iPad", "Mac", "AirPods", "Apple Watch", "Аксесуари"];
 
+// Иконки категорий (эмодзи или имя файла картинки)
+const CATEGORY_ICONS = {
+  "iPhone": "📱",
+  "iPad": "📲",
+  "Mac": "💻",
+  "AirPods": "🎧",
+  "Apple Watch": "⌚",
+  "Аксесуари": "🔌",
+};
+
+// Баннеры на главной (листаются сами)
+//   go: "catalog"  или  category: "iPhone"  или  productId: 1
+const BANNERS = [
+  { title: "iPhone 16 Pro", text: "Титан. Камера 48 Мп. Знижка до −10%", button: "Обрати", emoji: "📱", category: "iPhone", image: "" },
+  { title: "MacBook Air M3", text: "Легкий, тихий, до 18 годин роботи", button: "Детальніше", emoji: "💻", productId: 7, image: "" },
+  { title: "Оплата частинами", text: "Без переплат. Оформлення за 5 хвилин", button: "Написати", emoji: "💳", go: "catalog", image: "" },
+];
+
+// ============================================================
+//  ТОВАРЫ
+//  id — уникальный номер • category — одна из CATEGORIES
+//  price: null = "Ціна в ЛС" • oldPrice — старая цена (скидка)
+//  images: ["iphone16pro-1.jpg", "iphone16pro-2.jpg"] — фото (можно несколько)
+//  emoji — если фото нет • hit: true = в «Хіти продажу» • isNew: true = в «Новинки»
+//  inStock: false = «Під замовлення»
+// ============================================================
 const PRODUCTS = [
-  {
-    id: 1,
-    category: "Телефони",
-    name: "iPhone 15 128GB",
-    price: 32999,
-    oldPrice: 35999,
-    image: "",
-    emoji: "📱",
-    specs: "6.1\" • A16 Bionic • 48 Мп",
-    description: "Новий, офіційна гарантія 12 місяців. Всі кольори в наявності.",
-    inStock: true,
-  },
-  {
-    id: 2,
-    category: "Телефони",
-    name: "Google Pixel 8 128GB",
-    price: 17999,
-    oldPrice: null,
-    image: "",
-    emoji: "📱",
-    specs: "6.2\" • Tensor G3 • 50 Мп",
-    description: "Можлива установка GrapheneOS. Ідеальний стан.",
-    inStock: true,
-  },
-  {
-    id: 3,
-    category: "Телефони",
-    name: "Samsung Galaxy S24 256GB",
-    price: 29499,
-    oldPrice: null,
-    image: "",
-    emoji: "📱",
-    specs: "6.2\" • 120 Гц • 50 Мп",
-    description: "Новий, запакований.",
-    inStock: false,
-  },
-  {
-    id: 4,
-    category: "Ноутбуки",
-    name: "ASUS ROG Zephyrus G16",
-    price: null,
-    oldPrice: null,
-    image: "",
-    emoji: "💻",
-    specs: "RTX 5080 • 16\" OLED 240 Гц",
-    description: "Ігровий флагман. Ціну уточнюйте в особистих повідомленнях.",
-    inStock: true,
-  },
-  {
-    id: 5,
-    category: "Ноутбуки",
-    name: "MacBook Air 13 M3",
-    price: 46999,
-    oldPrice: 49999,
-    image: "",
-    emoji: "💻",
-    specs: "8/256 GB • 13.6\" Liquid Retina",
-    description: "Новий, гарантія.",
-    inStock: true,
-  },
-  {
-    id: 6,
-    category: "Аксесуари",
-    name: "AirPods Pro 2",
-    price: 8999,
-    oldPrice: null,
-    image: "",
-    emoji: "🎧",
-    specs: "ANC • USB-C",
-    description: "Оригінал.",
-    inStock: true,
-  },
-  {
-    id: 7,
-    category: "Аксесуари",
-    name: "Зарядка 30W USB-C",
-    price: 799,
-    oldPrice: null,
-    image: "",
-    emoji: "🔌",
-    specs: "PD • швидка зарядка",
-    description: "Підходить для iPhone, Pixel, Samsung.",
-    inStock: true,
-  },
+  { id: 1, category: "iPhone", name: "iPhone 16 Pro 128GB", price: 47999, oldPrice: 52999, images: [], emoji: "📱",
+    specs: "6.3\" • A18 Pro • 48 Мп", description: "Новий, запакований. Офіційна гарантія 12 місяців.\nКольори: Desert, Natural, Black, White.", hit: true, isNew: true, inStock: true },
+  { id: 2, category: "iPhone", name: "iPhone 16 128GB", price: 37999, oldPrice: null, images: [], emoji: "📱",
+    specs: "6.1\" • A18 • 48 Мп", description: "Новий. Гарантія 12 місяців.", hit: true, isNew: true, inStock: true },
+  { id: 3, category: "iPhone", name: "iPhone 15 128GB", price: 30999, oldPrice: 33999, images: [], emoji: "📱",
+    specs: "6.1\" • A16 • 48 Мп", description: "Новий. Гарантія 12 місяців.", hit: true, inStock: true },
+  { id: 4, category: "iPhone", name: "iPhone 13 128GB (б/в)", price: 14999, oldPrice: null, images: [], emoji: "📱",
+    specs: "6.1\" • АКБ 89% • ідеал", description: "Перевірений, без ремонтів. Гарантія магазину 3 місяці.", inStock: true },
+  { id: 5, category: "iPad", name: "iPad Air 11 M2", price: 29999, oldPrice: null, images: [], emoji: "📲",
+    specs: "11\" • M2 • 128GB Wi-Fi", description: "Новий. Підтримка Apple Pencil Pro.", isNew: true, inStock: true },
+  { id: 6, category: "iPad", name: "iPad 10.9 (10 gen)", price: 15999, oldPrice: 17499, images: [], emoji: "📲",
+    specs: "10.9\" • A14 • 64GB", description: "Новий.", hit: true, inStock: true },
+  { id: 7, category: "Mac", name: "MacBook Air 13 M3", price: 46999, oldPrice: 49999, images: [], emoji: "💻",
+    specs: "8/256 GB • 13.6\" Liquid Retina", description: "Новий, гарантія 12 місяців.", hit: true, inStock: true },
+  { id: 8, category: "Mac", name: "MacBook Pro 14 M4", price: null, oldPrice: null, images: [], emoji: "💻",
+    specs: "16/512 GB • 14.2\" XDR", description: "Під замовлення 2–5 днів. Ціну уточнюйте в ЛС.", isNew: true, inStock: false },
+  { id: 9, category: "AirPods", name: "AirPods Pro 2 USB-C", price: 8999, oldPrice: 9999, images: [], emoji: "🎧",
+    specs: "ANC • MagSafe", description: "Оригінал. Гарантія.", hit: true, inStock: true },
+  { id: 10, category: "AirPods", name: "AirPods 4", price: 6499, oldPrice: null, images: [], emoji: "🎧",
+    specs: "USB-C • Spatial Audio", description: "Оригінал.", isNew: true, inStock: true },
+  { id: 11, category: "Apple Watch", name: "Apple Watch Series 10 42mm", price: 16999, oldPrice: null, images: [], emoji: "⌚",
+    specs: "GPS • Always-On", description: "Новий. Різні кольори ремінців.", isNew: true, inStock: true },
+  { id: 12, category: "Аксесуари", name: "Зарядка Apple 20W USB-C", price: 899, oldPrice: null, images: [], emoji: "🔌",
+    specs: "Оригінал", description: "Підходить для iPhone та iPad.", inStock: true },
 ];
