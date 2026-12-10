@@ -298,6 +298,7 @@
     MODELS.forEach((m) => (m.colors || []).forEach((c) => {
       const col = typeof c === "string" ? { name: c } : c;
       const memory = Object.entries(m.memory || {}).map(([size, price]) => ({ size, price: col.prices && size in col.prices ? col.prices[size] : price }));
+      Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
         images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
         description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit });
