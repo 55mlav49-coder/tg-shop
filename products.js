@@ -134,10 +134,10 @@ const MODELS = [
       { name: "Black", image: "16e-black-photo.webp" },
       { name: "White", image: "16e-white-photo.webp" },
     ] },
-  { series: "iPhone 14 Pro Max", memory: { "128GB": null },
-    description: "Смартфон Apple iPhone 14 Pro Max.\nSIM: eSIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
+  { series: "iPhone 14 Pro Max", memory: { "128GB": 48150 },
+    description: "Смартфон Apple iPhone 14 Pro Max, 6.7\".\nSIM: eSIM + eSIM (американська версія, без слота Nano-SIM).\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Gold", image: "iphone-14-pro-max-gold.webp" },
+      { name: "Gold", image: "14promax-gold-photo.webp" },
     ] },
   { series: "iPhone 14 Pro", memory: { "512GB": null, "1TB": null },
     description: "Смартфон Apple iPhone 14 Pro.\nSIM: eSIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
