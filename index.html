@@ -122,7 +122,42 @@
   .stock.out { color: var(--hint); }
 
   /* ---------- catalog ---------- */
-  .search { width: 100%; border: 1px solid var(--line); outline: 0; background: var(--card); border-radius: 16px; padding: 13px 16px; font-size: 15px; }
+  .ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .searchbox { position: relative; display: block; }
+  .searchbox .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--hint); pointer-events: none; }
+  .search { width: 100%; border: 1px solid var(--line); outline: 0; background: var(--card); border-radius: 16px; padding: 13px 16px 13px 44px; font-size: 15px; }
+  .pill .plus .ico { width: 18px; height: 18px; stroke-width: 2; }
+  header .pill { gap: 6px; padding: 4px 4px 4px 11px; font-size: 14px; }
+  header .pill .plus { width: 28px; height: 28px; }
+  .logo-wide { height: 36px !important; }
+  @media (max-width: 370px) { .logo-wide { height: 30px !important; } }
+  .pill { position: relative; }
+  .pcnt { position: absolute; top: -5px; right: -5px; background: #000; color: #fff; box-shadow: 0 0 0 2px #fff; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+  .pcnt.hide { display: none; }
+  .add .ico, .arr .ico, .mhead .ico { width: 20px; height: 20px; stroke-width: 2.2; }
+  .add { display: flex; align-items: center; justify-content: center; }
+  .fbtn { margin-left: auto; position: relative; }
+  .fbtn.on::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 4px; background: var(--ok); }
+  .fchips { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+  .fchip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: var(--card2); font-size: 13px; font-weight: 700; }
+  .fgroup { margin-bottom: 18px; }
+  .fgroup h4 { margin: 0 0 10px; font-size: 14px; color: var(--hint); font-weight: 600; }
+  .reviews .rv { flex: 0 0 270px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
+  .rv .top { display: flex; align-items: center; gap: 10px; }
+  .rv .ava { width: 40px; height: 40px; border-radius: 20px; background: var(--card2); display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+  .rv .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .rv .nm { font-weight: 800; font-size: 15px; }
+  .rv .pr { color: var(--hint); font-size: 12px; margin-top: 2px; }
+  .rv .stars { letter-spacing: 2px; font-size: 14px; }
+  .rv .tx { color: #d0d0d0; font-size: 14px; line-height: 1.45; }
+  .rv .ph { width: 100%; height: 150px; border-radius: 12px; object-fit: cover; }
+  .links { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+  .lnk { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; text-align: left; width: 100%; }
+  .lnk .li { width: 40px; height: 40px; border-radius: 12px; background: var(--card2); display: flex; align-items: center; justify-content: center; }
+  .lnk .lt { flex: 1; } .lnk .lt div:first-child { font-weight: 700; font-size: 15px; } .lnk .lt div:last-child { color: var(--hint); font-size: 12px; margin-top: 2px; }
+  .box h4 { display: flex; align-items: center; gap: 8px; }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.3; }
   .search::placeholder { color: var(--hint); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
   .chip { white-space: nowrap; background: var(--card); border: 1px solid var(--line); padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; }
@@ -135,9 +170,9 @@
   .model .mt { flex: 1; min-width: 0; }
   .model .mn { font-weight: 800; font-size: 16px; }
   .model .ms { color: var(--hint); font-size: 13px; margin-top: 3px; }
-  .model .arr { color: var(--hint); font-size: 22px; }
+  .model .arr { width: 34px; height: 34px; border-radius: 11px; background: var(--card2); color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .mhead { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
-  .mhead button { width: 38px; height: 38px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 18px; flex-shrink: 0; }
+  .mhead button { width: 38px; height: 38px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .mhead .t { font-size: 19px; font-weight: 800; }
   .empty { text-align: center; color: var(--hint); padding: 50px 20px; grid-column: 1 / -1; line-height: 1.5; }
   .empty .e { font-size: 48px; margin-bottom: 10px; }
@@ -214,7 +249,7 @@
 
 <header>
   <div class="logo" id="logo"></div>
-  <button class="pill" id="pillCart"><span id="pillSum">0 ₴</span><span class="plus">🛒</span></button>
+  <button class="pill" id="pillCart"><span id="pillSum">0 ₴</span><span class="plus"><svg class="ico" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span class="pcnt hide" id="pillCnt">0</span></button>
 </header>
 
 <main>
@@ -230,6 +265,10 @@
       <div class="h"><h2>Хіти продажу</h2><button data-go="catalog">Усі</button></div>
       <div class="hscroll" id="hits"></div>
     </section>
+    <section id="revSec" class="hide">
+      <div class="h"><h2>Відгуки клієнтів</h2><button id="revAll" class="hide">Усі</button></div>
+      <div class="hscroll reviews" id="reviews"></div>
+    </section>
     <div id="newSec" class="hide"><div id="news"></div></div>
   </div>
 
@@ -237,7 +276,7 @@
   <div id="page-catalog" class="hide">
     <section>
       <div class="h"><h2>Каталог</h2></div>
-      <input class="search" id="search" type="search" placeholder="🔍  Пошук товару">
+      <label class="searchbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="search" type="search" placeholder="Пошук товару"></label>
       <div class="chips" id="chips"></div>
       <div id="modelHead" class="hide"></div>
       <div class="grid" id="grid"></div>
@@ -257,7 +296,7 @@
     <section>
       <div class="h"><h2>Про магазин</h2></div>
       <div id="infoBoxes"></div>
-      <button class="btn" id="managerBtn">💬 Написати менеджеру</button>
+      <button class="btn" id="managerBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg> Написати менеджеру</button>
     </section>
   </div>
 </main>
@@ -319,6 +358,26 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const svg = (d) => `<svg class="ico" viewBox="0 0 24 24">${d}</svg>`;
+  const IC = {
+    right: svg('<path d="m9 5 7 7-7 7"/>'), left: svg('<path d="m15 5-7 7 7 7"/>'),
+    filter: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+    close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+    store: svg('<path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6z"/><path d="M10 20v-5h4v5"/>'),
+    truck: svg('<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+    card: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    shield: svg('<path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+    swap: svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
+    check: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+    chat: svg('<path d="M4 5h16v11H8l-4 4z"/>'),
+    send: svg('<path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 4-4"/>'),
+    music: svg('<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/>'),
+    insta: svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'),
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+    star: svg('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+    pin: svg('<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+  };
   const fmt = (n) => Math.round(n).toLocaleString("uk-UA").replace(/[  ,]/g, " ") + " " + S.currency;
   const memPrices = (p) => (p.memory || []).map((m) => m.price).filter((x) => x != null);
   const priceText = (p) => p.memory ? (memPrices(p).length ? "від " + fmt(Math.min(...memPrices(p))) : "Ціна в ЛС") : p.price == null ? "Ціна в ЛС" : fmt(p.price);
@@ -326,6 +385,7 @@
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
   const pic = (p, cls = "") => { const i = imgs(p)[0]; return `<div class="pic ${cls} ${i ? "" : "emo"}">${i ? `<img src="${esc(i)}" alt="" loading="lazy">` : esc(p.emoji || "📦")}</div>`; };
+  const openLink = (l) => inTG ? (/^https:\/\/t\.me\//.test(l) ? tg.openTelegramLink(l) : tg.openLink(l)) : window.open(l, "_blank");
   const haptic = (t = "light") => { try { tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
   const toast = (t) => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1400); };
 
@@ -340,6 +400,7 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let cart = load("cart", {}), favs = load("favs", []);
+  let flt = { mem: null, size: null };
   let tab = "home", cat = "Усі", sub = "Усі", query = "", sheet = null, sheetArg = null, delivery = "Нова Пошта";
   let form = { name: "", phone: "", city: "", comment: "" };
 
@@ -370,7 +431,7 @@
 
   // ---------- cards ----------
   function controls(p) {
-    if (p.memory) return `<button class="add" data-open="${p.id}">›</button>`;
+    if (p.memory) return `<button class="add" data-open="${p.id}">${IC.right}</button>`;
     const q = cart[p.id] || 0;
     return q ? `<div class="qty"><button data-minus="${p.id}">−</button><span>${q}</span><button data-plus="${p.id}">+</button></div>`
              : `<button class="add" data-add="${p.id}">+</button>`;
@@ -425,10 +486,31 @@
     const hits = PRODUCTS.filter((p) => p.hit);
     const list = hits.length ? hits : PRODUCTS.slice(0, 8);
     $("hits").innerHTML = list.map(card).join("");
+    const RV = typeof REVIEWS !== "undefined" ? REVIEWS.filter((r) => r && r.text) : [];
+    $("revSec").classList.toggle("hide", !RV.length);
+    $("revAll").classList.toggle("hide", !S.reviewsLink);
+    $("revAll").onclick = () => openLink(S.reviewsLink);
+    $("reviews").innerHTML = RV.map((r) => `<div class="rv">
+      <div class="top"><span class="ava">${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : esc((r.name || "?").trim()[0])}</span>
+        <div><div class="nm">${esc(r.name)}</div>${r.product ? `<div class="pr">${esc(r.product)}${r.date ? " • " + esc(r.date) : ""}</div>` : ""}</div></div>
+      <div class="stars">${"★".repeat(Math.max(1, Math.min(5, r.rating || 5)))}</div>
+      <div class="tx">${esc(r.text)}</div>${r.photo ? `<img class="ph" src="${esc(r.photo)}" alt="">` : ""}</div>`).join("");
     const news = PRODUCTS.filter((p) => p.isNew);
     $("newSec").classList.add("hide");
     $("news").innerHTML = news.map(card).join("");
   }
+
+  // ---------- filter ----------
+  const memOrder = (m) => { const x = /(\d+)\s*(GB|TB)/i.exec(m); return x ? (+x[1]) * (x[2].toUpperCase() === "TB" ? 1024 : 1) : 1e9; };
+  const storageOf = (p) => { const t = p.name; const m = t.match(/(\d+)(GB|TB)(?!\s*RAM)/g); if (!m) return null; return t.includes("/") ? (t.split("/")[1].match(/\d+(GB|TB)/) || [m[m.length - 1]])[0] : m[m.length - 1]; };
+  const sizeOf = (p) => { const m = (p.name + " " + (p.specs || "")).match(/(\d{2})(?:''|")/); return m ? m[1] + '"' : null; };
+  const pMems = (p) => p.memory ? p.memory.filter((m) => m.price != null).map((m) => m.size.split(" ")[0]) : [storageOf(p)].filter(Boolean);
+  function filterOpts(list) {
+    const mem = [...new Set(list.flatMap(pMems))].sort((a, b) => memOrder(a) - memOrder(b));
+    const size = [...new Set(list.map(sizeOf).filter(Boolean))].sort();
+    return { mem, size };
+  }
+  const passFilter = (p) => (!flt.mem || pMems(p).includes(flt.mem)) && (!flt.size || sizeOf(p) === flt.size);
 
   // ---------- catalog / fav / info ----------
   function renderCatalog() {
@@ -448,23 +530,37 @@
           <span class="av">${pic(av)}</span>
           <span class="mt"><div class="mn">${esc(sr)}</div>
             <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${ps[0].memory ? inStock + " " + colorsWord(inStock) : inStock + " в наявності"}</span>` : "під замовлення"}</div></span>
-          <span class="arr">›</span></button>`;
+          <span class="arr">${IC.right}</span></button>`;
       }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
       return;
     }
-    $("modelHead").classList.toggle("hide", sub === "Усі");
-    $("modelHead").innerHTML = sub === "Усі" ? "" : `<div class="mhead"><button data-sub="Усі">‹</button><span class="t">${esc(sub)}</span></div>`;
-    const list = inCat.filter((p) => (sub === "Усі" || p.series === sub) &&
+    const base = inCat.filter((p) => (sub === "Усі" || p.series === sub) &&
       (!query || `${p.name} ${p.specs} ${p.description}`.toLowerCase().includes(query)));
-    $("grid").innerHTML = list.length ? list.map(card).join("") : emptyBox("🔍", "Нічого не знайдено");
+    const opts = filterOpts(base);
+    const canFilter = opts.mem.length > 1 || opts.size.length > 1;
+    const active = !!(flt.mem || flt.size);
+    const list = base.filter(passFilter);
+    $("modelHead").classList.toggle("hide", sub === "Усі" && !canFilter);
+    $("modelHead").innerHTML = `<div class="mhead">${sub !== "Усі" ? `<button data-sub="Усі">${IC.left}</button><span class="t">${esc(sub)}</span>` : ""}
+        ${canFilter ? `<button class="fbtn ${active ? "on" : ""}" data-act="filter">${IC.filter}</button>` : ""}</div>
+      ${active ? `<div class="fchips">${flt.mem ? `<button class="fchip" data-fclear="mem">${esc(flt.mem)} ${IC.close}</button>` : ""}${flt.size ? `<button class="fchip" data-fclear="size">${esc(flt.size)} ${IC.close}</button>` : ""}</div>` : ""}`;
+    $("grid").innerHTML = list.length ? list.map(card).join("") : emptyBox("🔍", active ? "Немає товарів з таким фільтром" : "Нічого не знайдено");
   }
   function renderFav() {
     const list = PRODUCTS.filter((p) => favs.includes(p.id));
     $("favGrid").innerHTML = list.length ? list.map(card).join("") : emptyBox("🤍", "Тут будуть товари, які ви<br>позначите сердечком");
   }
   function renderInfo() {
-    const boxes = [["🏪 Про нас", S.about], ["🚚 Доставка", S.delivery], ["💳 Оплата", S.payment], ["🕐 Графік роботи", S.schedule]].filter((b) => b[1]);
-    $("infoBoxes").innerHTML = boxes.map(([h, t]) => `<div class="box"><h4>${h}</h4><p>${esc(t)}</p></div>`).join("");
+    const FI = { shield: IC.shield, swap: IC.swap, card: IC.card, truck: IC.truck, check: IC.check, chat: IC.chat, star: IC.star, store: IC.store };
+    const feats = (S.features || []).map((f) => `<div class="feat">${FI[f.icon] || IC.check}<span>${esc(f.text)}</span></div>`).join("");
+    const LI = { telegram: IC.send, tiktok: IC.music, instagram: IC.insta, site: IC.globe, map: IC.pin, chat: IC.chat };
+    const links = (S.links || []).filter((l) => l.url).map((l) => `<button class="lnk" data-link="${esc(l.url)}"><span class="li">${LI[l.type] || IC.globe}</span>
+      <span class="lt"><div>${esc(l.title)}</div>${l.note ? `<div>${esc(l.note)}</div>` : ""}</span><span class="arr" style="width:34px;height:34px;border-radius:11px;background:var(--card2);display:flex;align-items:center;justify-content:center">${IC.right}</span></button>`).join("");
+    const boxes = [[IC.store, "Про нас", S.about], [IC.truck, "Доставка", S.delivery], [IC.card, "Оплата", S.payment], [IC.clock, "Графік роботи", S.schedule], [IC.pin, "Адреса", S.address]].filter((b) => b[2]);
+    $("infoBoxes").innerHTML = boxes.slice(0, 1).map(([i, h, t]) => `<div class="box"><h4>${i}${h}</h4><p>${esc(t)}</p></div>`).join("")
+      + (feats ? `<div class="feats">${feats}</div>` : "")
+      + (links ? `<div class="h" style="margin-top:18px"><h2 style="font-size:19px">Ми в соцмережах</h2></div><div class="links">${links}</div>` : "")
+      + boxes.slice(1).map(([i, h, t]) => `<div class="box"><h4>${i}${h}</h4><p>${esc(t)}</p></div>`).join("");
     $("managerBtn").classList.toggle("hide", !S.managerUsername);
   }
 
@@ -543,6 +639,14 @@
         <div class="note">Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
       F.innerHTML = `<button class="btn" data-act="submit">Підтвердити замовлення</button>`;
     }
+    if (sheet === "filter") {
+      const inCat = PRODUCTS.filter((p) => (cat === "Усі" || p.category === cat) && (sub === "Усі" || p.series === sub));
+      const o = filterOpts(inCat); const n = inCat.filter(passFilter).length;
+      const grp = (title, key, vals, cur) => vals.length > 1 ? `<div class="fgroup"><h4>${title}</h4><div class="mem">
+        <button data-${key}="" class="${!cur ? "on" : ""}">Усі</button>${vals.map((v) => `<button data-${key}="${esc(v)}" class="${cur === v ? "on" : ""}">${esc(v)}</button>`).join("")}</div></div>` : "";
+      B.innerHTML = `<h2>Фільтр</h2>${grp("Пам'ять", "fmem", o.mem, flt.mem)}${grp("Діагональ", "fsize", o.size, flt.size)}`;
+      F.innerHTML = `<div style="display:flex;gap:10px"><button class="btn ghost" style="width:auto;padding:16px 20px" data-act="freset">Скинути</button><button class="btn" data-act="fapply">Показати ${n} ${plural(n)}</button></div>`;
+    }
     if (sheet === "done") {
       B.innerHTML = `<div class="done"><div class="e">✅</div><h2>Дякуємо!</h2><div class="note">Надішліть повідомлення менеджеру<br>у чаті, що відкрився.</div></div>`;
       F.innerHTML = `<button class="btn ghost" data-act="close">Готово</button>`;
@@ -578,7 +682,7 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
+    const t = e.target.closest("[data-fclear],[data-fmem],[data-fsize],[data-link],[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
     if (!t) return;
     const d = t.dataset;
     if (d.mem) { selMem[sheetArg] = d.mem; haptic(); return renderSheet(); }
@@ -586,12 +690,19 @@
     if (d.plus) { e.stopPropagation(); return setQty(d.plus, (cart[d.plus] || 0) + 1); }
     if (d.minus) { e.stopPropagation(); return setQty(d.minus, (cart[d.minus] || 0) - 1); }
     if (d.fav) { e.stopPropagation(); return toggleFav(+d.fav); }
-    if (d.open) return openSheet("product", +d.open);
+    if (d.open) { const pp = byId(+d.open); if (pp && pp.memory && flt.mem) { const mm = pp.memory.find((m) => m.size === flt.mem); if (mm) selMem[pp.id] = mm.size; } return openSheet("product", +d.open); }
     if (d.tab) return go(d.tab);
     if (d.go) return go(d.go);
-    if (d.cat) { cat = d.cat; sub = "Усі"; return go("catalog"); }
-    if (d.chip) { cat = d.chip; sub = "Усі"; haptic(); return renderCatalog(); }
-    if (d.sub) { sub = d.sub; haptic(); window.scrollTo(0, 0); renderCatalog(); return updBack(); }
+    if (d.cat) { cat = d.cat; sub = "Усі"; flt = { mem: null, size: null }; return go("catalog"); }
+    if (d.chip) { cat = d.chip; sub = "Усі"; flt = { mem: null, size: null }; haptic(); return renderCatalog(); }
+    if (d.sub) { sub = d.sub; flt = { mem: null, size: null }; haptic(); window.scrollTo(0, 0); renderCatalog(); return updBack(); }
+    if (d.fclear) { flt[d.fclear] = null; haptic(); return renderCatalog(); }
+    if (d.fmem !== undefined) { flt.mem = d.fmem || null; haptic(); return renderSheet(); }
+    if (d.fsize !== undefined) { flt.size = d.fsize || null; haptic(); return renderSheet(); }
+    if (d.act === "filter") return openSheet("filter");
+    if (d.act === "fapply") { closeSheet(); return renderCatalog(); }
+    if (d.act === "freset") { flt = { mem: null, size: null }; closeSheet(); return renderCatalog(); }
+    if (d.link) return openLink(d.link);
     if (d.banner) return bannerAction(BNS[+d.banner]);
     if (d.seg) { readForm(); delivery = d.seg; haptic(); return renderSheet(); }
     if (d.act === "checkout") return openSheet("checkout");
@@ -607,6 +718,7 @@
     const n = count();
     $("cnt").textContent = n; $("cnt").classList.toggle("hide", !n);
     $("pillSum").textContent = fmt(total());
+    $("pillCnt").textContent = n; $("pillCnt").classList.toggle("hide", !n);
     if (tab === "home") renderHome();
     if (tab === "catalog") renderCatalog();
     if (tab === "fav") renderFav();
