@@ -181,6 +181,10 @@
   .gallery::-webkit-scrollbar { display: none; }
   .gallery .pic { flex: 0 0 100%; scroll-snap-align: center; font-size: 110px; }
   .big-price { font-size: 28px; font-weight: 900; }
+  .memlbl { font-size: 13px; color: var(--hint); margin: 16px 0 8px; }
+  .mem { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mem button { padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; }
+  .mem button.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
   .desc { color: #c4c4c4; font-size: 15px; line-height: 1.5; margin: 12px 0; white-space: pre-line; }
   .line { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .mini { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex-shrink: 0; }
@@ -288,6 +292,19 @@
     { title: "Техніка з гарантією", text: "Телефони, ноутбуки та аксесуари. Доставка по всій Україні", button: "До каталогу", emoji: "📱", go: "catalog" },
   ];
 
+  // ---------- модели с цветами и памятью (MODELS в products.js) ----------
+  if (typeof MODELS !== "undefined" && Array.isArray(MODELS)) {
+    let nid = 100000; const add = [];
+    MODELS.forEach((m) => (m.colors || []).forEach((c) => {
+      const col = typeof c === "string" ? { name: c } : c;
+      const memory = Object.entries(m.memory || {}).map(([size, price]) => ({ size, price: col.prices && size in col.prices ? col.prices[size] : price }));
+      add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
+        images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
+        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit });
+    }));
+    PRODUCTS.unshift(...add);
+  }
+
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTG = !!(tg && tg.platform && tg.platform !== "unknown");
   if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#000000"); tg.setBackgroundColor("#000000"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
@@ -302,7 +319,9 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (n) => Math.round(n).toLocaleString("uk-UA").replace(/[  ,]/g, " ") + " " + S.currency;
-  const priceText = (p) => p.price == null ? "Ціна в ЛС" : fmt(p.price);
+  const memPrices = (p) => (p.memory || []).map((m) => m.price).filter((x) => x != null);
+  const priceText = (p) => p.memory ? (memPrices(p).length ? "від " + fmt(Math.min(...memPrices(p))) : "Ціна в ЛС") : p.price == null ? "Ціна в ЛС" : fmt(p.price);
+  const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
   const pic = (p, cls = "") => { const i = imgs(p)[0]; return `<div class="pic ${cls} ${i ? "" : "emo"}">${i ? `<img src="${esc(i)}" alt="" loading="lazy">` : esc(p.emoji || "📦")}</div>`; };
@@ -323,10 +342,15 @@
   let tab = "home", cat = "Усі", sub = "Усі", query = "", sheet = null, sheetArg = null, delivery = "Нова Пошта";
   let form = { name: "", phone: "", city: "", comment: "" };
 
-  const items = () => Object.entries(cart).map(([id, q]) => ({ p: byId(+id), q })).filter((x) => x.p);
+  const items = () => Object.entries(cart).map(([k, q]) => {
+    const [id, mem] = k.split("|"); const p = byId(+id);
+    if (!p || (p.memory && !p.memory.some((m) => m.size === mem))) return null;
+    return { k, p, mem, q, price: unitPrice(p, mem), title: p.name + (mem ? " " + mem : "") };
+  }).filter(Boolean);
   const count = () => items().reduce((a, x) => a + x.q, 0);
-  const total = () => items().reduce((s, { p, q }) => s + (p.price || 0) * q, 0);
-  const askPrice = () => items().some(({ p }) => p.price == null);
+  const total = () => items().reduce((s, x) => s + (x.price || 0) * x.q, 0);
+  const askPrice = () => items().some((x) => x.price == null);
+  const selMem = {};
   const totalText = () => fmt(total()) + (askPrice() ? " +" : "");
 
   function setQty(id, q) {
@@ -345,6 +369,7 @@
 
   // ---------- cards ----------
   function controls(p) {
+    if (p.memory) return `<button class="add" data-open="${p.id}">›</button>`;
     const q = cart[p.id] || 0;
     return q ? `<div class="qty"><button data-minus="${p.id}">−</button><span>${q}</span><button data-plus="${p.id}">+</button></div>`
              : `<button class="add" data-add="${p.id}">+</button>`;
@@ -365,6 +390,7 @@
   }
   const isImg = (v) => typeof v === "string" && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
   const plural = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "товар" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "товари" : "товарів"; };
+  const colorsWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "колір" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "кольори" : "кольорів"; };
   const emptyBox = (e, t) => `<div class="empty"><div class="e">${e}</div>${t}</div>`;
 
   // ---------- home ----------
@@ -414,13 +440,13 @@
       $("modelHead").classList.add("hide");
       $("grid").innerHTML = `<div class="models">` + series.map((sr) => {
         const ps = inCat.filter((p) => p.series === sr);
-        const prices = ps.map((p) => p.price).filter((x) => x != null);
+        const prices = ps.flatMap((p) => p.memory ? memPrices(p) : p.price != null ? [p.price] : []);
         const av = (typeof MODEL_IMAGES !== "undefined" && MODEL_IMAGES[sr]) ? { image: MODEL_IMAGES[sr] } : ps.find((p) => imgs(p).length) || ps[0];
         const inStock = ps.filter((p) => p.inStock !== false).length;
         return `<button class="model" data-sub="${esc(sr)}">
           <span class="av">${pic(av)}</span>
           <span class="mt"><div class="mn">${esc(sr)}</div>
-            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${inStock} в наявності</span>` : "під замовлення"}</div></span>
+            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${ps[0].memory ? inStock + " " + colorsWord(inStock) : inStock + " в наявності"}</span>` : "під замовлення"}</div></span>
           <span class="arr">›</span></button>`;
       }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
       return;
@@ -472,27 +498,31 @@
     const B = $("sheetBody"), F = $("sheetFoot");
     if (sheet === "product") {
       const p = byId(sheetArg); const im = imgs(p);
-      const sale = p.oldPrice && p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      const sale = !p.memory && p.oldPrice && p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      const sel = p.memory ? (selMem[p.id] || p.memory[0].size) : null;
+      const key = p.memory ? `${p.id}|${sel}` : String(p.id);
+      const pr = p.memory ? unitPrice(p, sel) : p.price;
       B.innerHTML = `
         <div class="gallery">${im.length ? im.map((u) => `<div class="pic"><img src="${esc(u)}" alt=""></div>`).join("") : pic(p)}</div>
         ${im.length > 1 ? `<div class="note" style="text-align:center;margin:-6px 0 12px">← гортайте фото (${im.length}) →</div>` : ""}
         <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
         <div class="specs" style="font-size:14px">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
+        ${p.memory ? `<div class="memlbl">Пам'ять</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
         <div class="desc">${esc(p.description)}</div>
-        <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>`;
-      const q = cart[p.id] || 0;
+        <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? "Ціна в ЛС" : fmt(pr)}</div>`;
+      const q = cart[key] || 0;
       F.innerHTML = `<div style="display:flex;gap:10px">
         <button class="btn ghost" style="width:58px;flex-shrink:0" data-fav="${p.id}" style="font-size:22px">${favs.includes(p.id) ? "♥" : "♡"}</button>
-        ${q ? `<div class="qty" style="flex:1;justify-content:space-between;border-radius:16px"><button data-minus="${p.id}" style="width:56px;height:54px;font-size:24px">−</button><span style="font-size:17px">${q} в кошику</span><button data-plus="${p.id}" style="width:56px;height:54px;font-size:24px">+</button></div>`
-            : `<button class="btn" data-add="${p.id}">Додати в кошик</button>`}</div>`;
+        ${q ? `<div class="qty" style="flex:1;justify-content:space-between;border-radius:16px"><button data-minus="${key}" style="width:56px;height:54px;font-size:24px">−</button><span style="font-size:17px">${q} в кошику</span><button data-plus="${key}" style="width:56px;height:54px;font-size:24px">+</button></div>`
+            : `<button class="btn" data-add="${key}">Додати в кошик${p.memory ? " • " + esc(sel) : ""}</button>`}</div>`;
     }
     if (sheet === "cart") {
       const it = items();
-      B.innerHTML = `<h2>Кошик</h2>` + (it.length ? it.map(({ p, q }) => `
-        <div class="line"><div class="mini">${pic(p)}</div>
-          <div class="t"><div>${esc(p.name)}</div><div>${priceText(p)}</div></div>
-          <div class="qty"><button data-minus="${p.id}">−</button><span>${q}</span><button data-plus="${p.id}">+</button></div></div>`).join("") +
+      B.innerHTML = `<h2>Кошик</h2>` + (it.length ? it.map((x) => `
+        <div class="line"><div class="mini">${pic(x.p)}</div>
+          <div class="t"><div>${esc(x.title)}</div><div>${x.price == null ? "Ціна в ЛС" : fmt(x.price)}</div></div>
+          <div class="qty"><button data-minus="${x.k}">−</button><span>${x.q}</span><button data-plus="${x.k}">+</button></div></div>`).join("") +
         `<div class="total"><span>Разом</span><span>${totalText()}</span></div>${askPrice() ? `<div class="note">* Ціну частини товарів уточнить менеджер</div>` : ""}`
         : emptyBox("🛒", "Кошик порожній<br>Додайте товари з каталогу"));
       F.innerHTML = it.length ? `<button class="btn" data-act="checkout">Оформити • ${totalText()}</button>` : `<button class="btn ghost" data-act="tocatalog">До каталогу</button>`;
@@ -528,7 +558,7 @@
     const okName = !!form.name, okPhone = form.phone.replace(/\D/g, "").length >= 9;
     $("f-name").classList.toggle("err", !okName); $("f-phone").classList.toggle("err", !okPhone);
     if (!okName || !okPhone) { try { tg.HapticFeedback.notificationOccurred("error"); } catch (e) {} toast("Заповніть ім'я та телефон"); return; }
-    const order = { items: items().map(({ p, q }) => [p.id, p.name, q, p.price]), total: total(),
+    const order = { items: items().map((x) => [x.p.id, x.title, x.q, x.price]), total: total(),
       name: form.name, phone: form.phone, delivery, city: delivery === "Самовивіз" ? "" : form.city, comment: form.comment };
 
     // sendData работает, только если магазин открыт reply-кнопкой бота (initData пустой)
@@ -547,12 +577,13 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
+    const t = e.target.closest("[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
     if (!t) return;
     const d = t.dataset;
-    if (d.add) { e.stopPropagation(); return setQty(+d.add, 1); }
-    if (d.plus) { e.stopPropagation(); return setQty(+d.plus, (cart[d.plus] || 0) + 1); }
-    if (d.minus) { e.stopPropagation(); return setQty(+d.minus, (cart[d.minus] || 0) - 1); }
+    if (d.mem) { selMem[sheetArg] = d.mem; haptic(); return renderSheet(); }
+    if (d.add) { e.stopPropagation(); return setQty(d.add, 1); }
+    if (d.plus) { e.stopPropagation(); return setQty(d.plus, (cart[d.plus] || 0) + 1); }
+    if (d.minus) { e.stopPropagation(); return setQty(d.minus, (cart[d.minus] || 0) - 1); }
     if (d.fav) { e.stopPropagation(); return toggleFav(+d.fav); }
     if (d.open) return openSheet("product", +d.open);
     if (d.tab) return go(d.tab);
