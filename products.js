@@ -62,13 +62,13 @@ const BANNERS = [
 //  Колір не в наявності: { name: "Silver", inStock: false }
 // ============================================================
 const MODELS = [
-  { series: "iPhone 18 Pro Max", memory: { "256GB": null, "512GB": null, "1TB": null, "2TB": null },
-    description: "Смартфон Apple iPhone 18 Pro Max.\nЄ версії Nano-SIM + eSIM та тільки eSIM — уточнюйте у менеджера.\nНовий, запакований. Офіційна гарантія.",
+  { series: "iPhone 18 Pro Max", memory: { "256GB": 75000, "512GB": 84000, "1TB": 106500, "2TB": null },
+    description: "Смартфон Apple iPhone 18 Pro Max.\nSIM: Nano-SIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Black", image: "iphone-18-pro-max-black.webp", hit: true },
-      { name: "Silver", image: "iphone-18-pro-max-silver.webp" },
-      { name: "Glacier", image: "iphone-18-pro-max-glacier.webp" },
-      { name: "Burgundy", image: "iphone-18-pro-max-burgundy.webp" },
+      { name: "Black", image: "18promax-black-photo.webp", hit: true },
+      { name: "Silver", image: "18promax-silver-photo.webp", prices: { "256GB": 75000, "512GB": 84500, "1TB": 108000 } },
+      { name: "Glacier", image: "18promax-glacier-photo.webp", prices: { "256GB": 75000, "512GB": 85500, "1TB": 110000 } },
+      { name: "Burgundy", image: "18promax-burgundy-photo.webp", prices: { "256GB": 75000, "512GB": 85700, "1TB": 110000 } },
     ] },
   { series: "iPhone 18 Pro", memory: { "256GB": null, "512GB": null, "1TB": null, "2TB": null },
     description: "Смартфон Apple iPhone 18 Pro.\nЄ версії Nano-SIM + eSIM та тільки eSIM — уточнюйте у менеджера.\nНовий, запакований. Офіційна гарантія.",
