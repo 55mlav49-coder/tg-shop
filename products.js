@@ -206,10 +206,10 @@ const MODELS = [
   { series: "iPad 11 (A16)", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null },
     description: "Планшет Apple iPad 11\" (A16, 2025), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Silver", image: "ipad-11-silver.webp" },
-      { name: "Pink", image: "ipad-11-pink.webp" },
-      { name: "Blue", image: "ipad-11-blue.webp", prices: { "128GB Wi-Fi + LTE": null } },
-      { name: "Yellow", image: "ipad-11-yellow.webp" },
+      { name: "Silver", image: "ipad11-silver-photo.webp", prices: { "128GB": 24075, "256GB": 27450 } },
+      { name: "Pink", image: "ipad11-pink-photo.webp", prices: { "128GB": 24075 } },
+      { name: "Blue", image: "ipad11-blue-photo.webp", prices: { "128GB": 23850, "256GB": 26550, "128GB Wi-Fi + LTE": null } },
+      { name: "Yellow", image: "ipad11-yellow-photo.webp", prices: { "128GB": 22950 } },
     ] },
   { series: "iPad Pro", category: "iPad", unit: "variants", memory: {},
     colors: [
