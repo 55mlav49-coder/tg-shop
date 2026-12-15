@@ -339,7 +339,7 @@
       const memory = Object.entries(m.memory || {}).map(([size, price]) => ({ size, price: col.prices && size in col.prices ? col.prices[size] : price }));
       Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
-        images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
+        images: col.images || (col.image ? [col.image] : []), specs: memory.length <= 2 || !m.unit ? memory.map((x) => x.size).join(" / ") : memory.length + " " + (memory.length % 10 >= 2 && memory.length % 10 <= 4 && (memory.length % 100 < 12 || memory.length % 100 > 14) ? "конфігурації" : "конфігурацій"),
         description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors", group: m.group || "", optLabel: m.optLabel || "" });
     }));
     PRODUCTS.unshift(...add);
@@ -633,7 +633,7 @@
       F.innerHTML = `<div style="display:flex;gap:10px">
         <button class="btn ghost" style="width:58px;flex-shrink:0" data-fav="${p.id}" style="font-size:22px">${favs.includes(p.id) ? "♥" : "♡"}</button>
         ${q ? `<div class="qty" style="flex:1;justify-content:space-between;border-radius:16px"><button data-minus="${key}" style="width:56px;height:54px;font-size:24px">−</button><span style="font-size:17px">${q} в кошику</span><button data-plus="${key}" style="width:56px;height:54px;font-size:24px">+</button></div>`
-            : `<button class="btn" data-add="${key}">Додати в кошик${p.memory ? " • " + esc(sel) : ""}</button>`}</div>`;
+            : `<button class="btn" data-add="${key}">Додати в кошик${p.memory && sel.length <= 10 ? " • " + esc(sel) : ""}</button>`}</div>`;
     }
     if (sheet === "cart") {
       const it = items();
