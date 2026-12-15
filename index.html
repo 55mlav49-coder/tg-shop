@@ -340,7 +340,7 @@
       Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
         images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
-        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit });
+        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors" });
     }));
     PRODUCTS.unshift(...add);
   }
@@ -452,6 +452,7 @@
   }
   const isImg = (v) => typeof v === "string" && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
   const plural = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "товар" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "товари" : "товарів"; };
+  const varWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "варіант" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "варіанти" : "варіантів"; };
   const colorsWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "колір" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "кольори" : "кольорів"; };
   const emptyBox = (e, t) => `<div class="empty"><div class="e">${e}</div>${t}</div>`;
 
@@ -530,7 +531,7 @@
         return `<button class="model" data-sub="${esc(sr)}">
           <span class="av">${pic(av)}</span>
           <span class="mt"><div class="mn">${esc(sr)}</div>
-            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${ps[0].memory ? inStock + " " + colorsWord(inStock) : inStock + " в наявності"}</span>` : "під замовлення"}</div></span>
+            <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${ps[0].memory ? inStock + " " + (ps[0].unit === "variants" ? varWord(inStock) : colorsWord(inStock)) : inStock + " в наявності"}</span>` : "під замовлення"}</div></span>
           <span class="arr">${IC.right}</span></button>`;
       }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
       return;
