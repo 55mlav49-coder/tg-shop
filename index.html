@@ -340,7 +340,7 @@
       Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
         images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
-        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors", group: m.group || "" });
+        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors", group: m.group || "", optLabel: m.optLabel || "" });
     }));
     PRODUCTS.unshift(...add);
   }
@@ -380,7 +380,7 @@
   };
   const fmt = (n) => Math.round(n).toLocaleString("uk-UA").replace(/[  ,]/g, " ") + " " + S.currency;
   const memPrices = (p) => (p.memory || []).map((m) => m.price).filter((x) => x != null);
-  const priceText = (p) => p.memory ? (memPrices(p).length ? "від " + fmt(Math.min(...memPrices(p))) : "Ціна в ЛС") : p.price == null ? "Ціна в ЛС" : fmt(p.price);
+  const priceText = (p) => p.memory ? (memPrices(p).length ? (p.memory.length === 1 ? "" : "від ") + fmt(Math.min(...memPrices(p))) : "Ціна в ЛС") : p.price == null ? "Ціна в ЛС" : fmt(p.price);
   const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
@@ -626,7 +626,7 @@
         <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
         <div class="specs" style="font-size:14px">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
-        ${p.memory ? `<div class="memlbl">Пам'ять</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
+        ${p.memory ? `<div class="memlbl">${esc(p.optLabel || "Пам'ять")}</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
         <div class="desc">${esc(p.description)}</div>
         <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? "Ціна в ЛС" : fmt(pr)}</div>`;
       const q = cart[key] || 0;

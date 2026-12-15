@@ -225,10 +225,17 @@ const MODELS = [
       { name: "13\" M4 Silver LTE", image: "ipadpro13-silver-photo.webp", description: "Планшет Apple iPad Pro (2024), 13\", чип M4.\nКолір: Silver.\nWi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.", prices: { "256GB": 57600, "512GB": 63000 } },
       { name: "13\" M4 Silver Nano-texture LTE", image: "ipadpro13-silver-photo.webp", description: "Планшет Apple iPad Pro (2024), 13\", чип M4.\nКолір: Silver.\nWi-Fi + Cellular (SIM/eSIM).\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", prices: { "1TB": 72000, "2TB": 79650 } },
     ] },
+  { series: "MacBook Pro", category: "Mac", unit: "variants", optLabel: "Пам'ять (RAM / SSD)", memory: {},
+    colors: [
+      { name: "14\" M5 Pro Space Black", image: "mbp14-spaceblack-photo.webp", description: "Ноутбук Apple MacBook Pro (2026), 14\".\nЧип M5 Pro, 20-ядерний GPU.\nОперативна пам'ять 24GB, SSD 2TB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", prices: { "24GB / 2TB": 126900 } },
+      { name: "16\" M5 Pro Silver", image: "mbp16-silver.webp", description: "Ноутбук Apple MacBook Pro (2026), 16\".\nЧип M5 Pro, 20-ядерний GPU.\nОперативна пам'ять 24GB, SSD 1TB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", prices: { "24GB / 1TB": 134100 } },
+      { name: "16\" M5 Pro Space Black", image: "mbp16-spaceblack-photo.webp", description: "Ноутбук Apple MacBook Pro (2026), 16\".\nЧип M5 Pro, 20-ядерний GPU.\nОперативна пам'ять 48GB, SSD 1TB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", prices: { "48GB / 1TB": 154800 } },
+      { name: "16\" M5 Max Space Black", image: "mbp16-spaceblack-photo.webp", description: "Ноутбук Apple MacBook Pro (2026), 16\".\nЧип M5 Max, 40-ядерний GPU.\nОперативна пам'ять 48GB, SSD 2TB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", prices: { "48GB / 2TB": 195750 } },
+    ] },
 ];
 
 // Порядок моделей у списку (моделі, яких тут немає, — в кінці)
-const SERIES_ORDER = ["iPad Pro", "iPad Air 11\" M4", "iPad Air 13\" M4 Cellular", "iPad 11 (A16)"];
+const SERIES_ORDER = ["MacBook Pro", "MacBook Air", "MacBook Neo", "Mac mini", "iPad Pro", "iPad Air 11\" M4", "iPad Air 13\" M4 Cellular", "iPad 11 (A16)"];
 
 // ============================================================
 //  ІНШІ ТОВАРИ (iPad, Mac, AirPods, Apple Watch, Аксесуари)
@@ -236,8 +243,6 @@ const SERIES_ORDER = ["iPad Pro", "iPad Air 11\" M4", "iPad Air 13\" M4 Cellular
 const PRODUCTS = [
   // Каждая строка — один товар. series = модель (товары одной модели собираются в одну строку списка).
   // price: null = "Ціна в ЛС". Чтобы показать цену — впишите число, например price: 59999
-  {"id": 113, "category": "Mac", "series": "MacBook Pro", "name": "MacBook Pro 14\" M5 16GB/512GB Space Black", "price": null, "oldPrice": null, "images": ["macbook-pro-space-black.webp"], "specs": "14\" • 16GB RAM • 512GB SSD • 10-core GPU", "description": "Ноутбук Apple MacBook Pro (2025), 14\".\nЧип M5, 10-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 114, "category": "Mac", "series": "MacBook Pro", "name": "MacBook Pro 16\" M5 Max 48GB/2TB Space Black", "price": null, "oldPrice": null, "images": ["macbook-pro-space-black.webp"], "specs": "16\" • 48GB RAM • 2TB SSD • 40-core GPU", "description": "Ноутбук Apple MacBook Pro (2026), 16\".\nЧип M5 Max, 40-ядерний GPU.\nОперативна пам'ять 48GB, SSD 2TB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 115, "category": "Mac", "series": "MacBook Air", "name": "MacBook Air 13\" M5 16GB/512GB Midnight", "price": null, "oldPrice": null, "images": ["macbook-air-midnight.webp"], "specs": "13\" • 16GB RAM • 512GB SSD • 8-core GPU", "description": "Ноутбук Apple MacBook Air (2026), 13\".\nЧип M5, 8-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Midnight.\nНовий, запакований. Офіційна гарантія.", "hit": true, "inStock": true},
   {"id": 116, "category": "Mac", "series": "MacBook Air", "name": "MacBook Air 13\" M5 16GB/512GB Silver", "price": null, "oldPrice": null, "images": ["macbook-air-silver.webp"], "specs": "13\" • 16GB RAM • 512GB SSD • 8-core GPU", "description": "Ноутбук Apple MacBook Air (2026), 13\".\nЧип M5, 8-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 117, "category": "Mac", "series": "MacBook Air", "name": "MacBook Air 13\" M5 16GB/512GB Sky Blue", "price": null, "oldPrice": null, "images": ["macbook-air-sky-blue.webp"], "specs": "13\" • 16GB RAM • 512GB SSD • 8-core GPU", "description": "Ноутбук Apple MacBook Air (2026), 13\".\nЧип M5, 8-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Sky Blue.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
