@@ -340,7 +340,7 @@
       Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
         images: col.images || (col.image ? [col.image] : []), specs: memory.map((x) => x.size).join(" / "),
-        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors" });
+        description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors", group: m.group || "" });
     }));
     PRODUCTS.unshift(...add);
   }
@@ -401,6 +401,7 @@
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let cart = load("cart", {}), favs = load("favs", []);
   let flt = { mem: null, size: null };
+  let grp = null;
   let tab = "home", cat = "Усі", sub = "Усі", query = "", sheet = null, sheetArg = null, delivery = "Нова Пошта";
   let form = { name: "", phone: "", city: "", comment: "" };
 
@@ -453,6 +454,7 @@
   const isImg = (v) => typeof v === "string" && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
   const plural = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "товар" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "товари" : "товарів"; };
   const varWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "варіант" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "варіанти" : "варіантів"; };
+  const modelsWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "модель" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "моделі" : "моделей"; };
   const colorsWord = (n) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "колір" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "кольори" : "кольорів"; };
   const emptyBox = (e, t) => `<div class="empty"><div class="e">${e}</div>${t}</div>`;
 
@@ -522,8 +524,25 @@
     if (!series.includes(sub)) sub = "Усі";
     // список моделей с аватарками
     if (series.length && sub === "Усі" && !query) {
-      $("modelHead").classList.add("hide");
-      $("grid").innerHTML = `<div class="models">` + series.map((sr) => {
+      const groupOf = (sr) => (inCat.find((p) => p.series === sr) || {}).group || "";
+      if (grp && !series.some((sr) => groupOf(sr) === grp)) grp = null;
+      const rowsList = [];
+      series.forEach((sr) => {
+        const g = groupOf(sr);
+        if (grp) { if (g === grp) rowsList.push({ sr }); return; }
+        if (g) { if (!rowsList.some((r) => r.g === g)) rowsList.push({ g }); } else rowsList.push({ sr });
+      });
+      $("modelHead").classList.toggle("hide", !grp);
+      $("modelHead").innerHTML = grp ? `<div class="mhead"><button data-grpback="1">${IC.left}</button><span class="t">${esc(grp)}</span></div>` : "";
+      const groupRow = (g) => {
+        const srs = series.filter((sr) => groupOf(sr) === g); const ps = inCat.filter((p) => srs.includes(p.series));
+        const prices = ps.flatMap((p) => p.memory ? memPrices(p) : p.price != null ? [p.price] : []);
+        const av = ps.find((p) => imgs(p).length) || ps[0];
+        return `<button class="model" data-grp="${esc(g)}"><span class="av">${pic(av)}</span>
+          <span class="mt"><div class="mn">${esc(g)}</div><div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}<span style="color:var(--ok);font-weight:600">● ${srs.length} ${modelsWord(srs.length)}</span></div></span>
+          <span class="arr">${IC.right}</span></button>`;
+      };
+      $("grid").innerHTML = `<div class="models">` + rowsList.map((r) => r.g ? groupRow(r.g) : r.sr).map((sr) => { if (sr.startsWith("<button")) return sr;
         const ps = inCat.filter((p) => p.series === sr);
         const prices = ps.flatMap((p) => p.memory ? memPrices(p) : p.price != null ? [p.price] : []);
         const av = (typeof MODEL_IMAGES !== "undefined" && MODEL_IMAGES[sr]) ? { image: MODEL_IMAGES[sr] } : ps.find((p) => imgs(p).length) || ps[0];
@@ -533,7 +552,7 @@
           <span class="mt"><div class="mn">${esc(sr)}</div>
             <div class="ms">${prices.length ? "від " + fmt(Math.min(...prices)) + " • " : ""}${inStock ? `<span style="color:var(--ok);font-weight:600">● ${ps[0].memory ? inStock + " " + (ps[0].unit === "variants" ? varWord(inStock) : colorsWord(inStock)) : inStock + " в наявності"}</span>` : "під замовлення"}</div></span>
           <span class="arr">${IC.right}</span></button>`;
-      }).join("") + (inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
+      }).join("") + (!grp && inCat.some((p) => !p.series) ? inCat.filter((p) => !p.series).map(card).join("") : "") + `</div>`;
       return;
     }
     const base = inCat.filter((p) => (sub === "Усі" || p.series === sub) &&
@@ -588,8 +607,8 @@
     sheet = null; $("overlay").classList.remove("on"); $("sheet").classList.remove("on");
     updBack();
   }
-  const back = () => (sheet === "checkout" ? openSheet("cart") : sheet ? closeSheet() : (sub !== "Усі" ? (sub = "Усі", renderCatalog(), updBack()) : null));
-  const updBack = () => { if (!tg) return; (sheet || (tab === "catalog" && sub !== "Усі")) ? tg.BackButton.show() : tg.BackButton.hide(); };
+  const back = () => (sheet === "checkout" ? openSheet("cart") : sheet ? closeSheet() : (sub !== "Усі" ? (sub = "Усі", renderCatalog(), updBack()) : grp ? (grp = null, renderCatalog(), updBack()) : null));
+  const updBack = () => { if (!tg) return; (sheet || (tab === "catalog" && (sub !== "Усі" || grp))) ? tg.BackButton.show() : tg.BackButton.hide(); };
   $("overlay").onclick = closeSheet;
   if (tg) tg.BackButton.onClick(back);
 
@@ -684,7 +703,7 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-fclear],[data-fmem],[data-fsize],[data-link],[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
+    const t = e.target.closest("[data-grp],[data-grpback],[data-fclear],[data-fmem],[data-fsize],[data-link],[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
     if (!t) return;
     const d = t.dataset;
     if (d.mem) { selMem[sheetArg] = d.mem; haptic(); return renderSheet(); }
@@ -695,9 +714,11 @@
     if (d.open) { const pp = byId(+d.open); if (pp && pp.memory && flt.mem) { const mm = pp.memory.find((m) => m.size === flt.mem); if (mm) selMem[pp.id] = mm.size; } return openSheet("product", +d.open); }
     if (d.tab) return go(d.tab);
     if (d.go) return go(d.go);
-    if (d.cat) { cat = d.cat; sub = "Усі"; flt = { mem: null, size: null }; return go("catalog"); }
-    if (d.chip) { cat = d.chip; sub = "Усі"; flt = { mem: null, size: null }; haptic(); return renderCatalog(); }
+    if (d.cat) { cat = d.cat; sub = "Усі"; grp = null; flt = { mem: null, size: null }; return go("catalog"); }
+    if (d.chip) { cat = d.chip; sub = "Усі"; grp = null; flt = { mem: null, size: null }; haptic(); return renderCatalog(); }
     if (d.sub) { sub = d.sub; flt = { mem: null, size: null }; haptic(); window.scrollTo(0, 0); renderCatalog(); return updBack(); }
+    if (d.grp) { grp = d.grp; haptic(); window.scrollTo(0, 0); renderCatalog(); return updBack(); }
+    if (d.grpback) { grp = null; haptic(); renderCatalog(); return updBack(); }
     if (d.fclear) { flt[d.fclear] = null; haptic(); return renderCatalog(); }
     if (d.fmem !== undefined) { flt.mem = d.fmem || null; haptic(); return renderSheet(); }
     if (d.fsize !== undefined) { flt.size = d.fsize || null; haptic(); return renderSheet(); }

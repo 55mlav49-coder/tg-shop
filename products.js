@@ -188,7 +188,7 @@ const MODELS = [
       { name: "Silver", image: "iphone-13-pro-silver.webp" },
       { name: "Sierra Blue", image: "iphone-13-pro-sierra-blue.webp" },
     ] },
-  { series: "iPad Air 11\" M4", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null, "1TB": null },
+  { series: "iPad Air 11\" M4", category: "iPad", group: "iPad Air", memory: { "128GB": null, "256GB": null, "512GB": null, "1TB": null },
     description: "Планшет Apple iPad Air 11\" (M4, 2026), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
     colors: [
       { name: "Space Grey", image: "ipadair11-spacegrey-photo.webp", prices: { "128GB": 34425, "256GB": 41625 } },
@@ -196,7 +196,7 @@ const MODELS = [
       { name: "Purple", image: "ipadair11-purple-photo.webp", prices: { "128GB": 34650 } },
       { name: "Blue", image: "ipadair11-blue-photo.webp", prices: { "128GB": 34200, "256GB": 41400 } },
     ] },
-  { series: "iPad Air 13\" M4 Cellular", category: "iPad", memory: { "256GB": null },
+  { series: "iPad Air 13\" M4 Cellular", category: "iPad", group: "iPad Air", memory: { "256GB": null },
     description: "Планшет Apple iPad Air 13\" (M4), Wi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.",
     colors: [
       { name: "Space Grey", image: "ipadair13-spacegrey-photo.webp" },
