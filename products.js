@@ -199,9 +199,9 @@ const MODELS = [
   { series: "iPad Air 13\" M4 Cellular", category: "iPad", memory: { "256GB": null },
     description: "Планшет Apple iPad Air 13\" (M4), Wi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Space Grey", image: "ipadair13-m4-space-grey.webp" },
-      { name: "Purple", image: "ipadair13-m4-purple.webp" },
-      { name: "Blue", image: "ipadair13-m4-blue.webp" },
+      { name: "Space Grey", image: "ipadair13-spacegrey-photo.webp" },
+      { name: "Purple", image: "ipadair13-purple-photo.webp" },
+      { name: "Blue", image: "ipadair13-blue-photo.webp" },
     ] },
   { series: "iPad 11 (A16)", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null },
     description: "Планшет Apple iPad 11\" (A16, 2025), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
