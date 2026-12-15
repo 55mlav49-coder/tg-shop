@@ -56,7 +56,7 @@ const CATEGORY_ICONS = {
   "iPad": "ipadpro13-spaceblack-photo.webp",
   "Mac": "mba-midnight-photo.webp",
   "AirPods": "airpodspro3-photo.webp",
-  "Apple Watch": "cat-watch.png",
+  "Apple Watch": "ultra4-black-burgundy-photo.webp",
   "Аксесуари": "cat-acc.png",
 };
 
@@ -94,20 +94,20 @@ const BANNERS = [
 // ============================================================
 const MODELS = [
   { series: "iPhone 18 Pro Max", memory: { "256GB": 75000, "512GB": 84000, "1TB": 106500, "2TB": null },
-    description: "Смартфон Apple iPhone 18 Pro Max.\nSIM: Nano-SIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
+    description: "Смартфон Apple iPhone 18 Pro Max.\nSIM: Nano-SIM + eSIM. Варіанти з позначкою «eSIM» — тільки eSIM.\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Black", image: "18promax-black-photo.webp", hit: true },
-      { name: "Silver", image: "18promax-silver-photo.webp", prices: { "256GB": 75000, "512GB": 84500, "1TB": 108000 } },
-      { name: "Glacier", image: "18promax-glacier-photo.webp", prices: { "256GB": 75000, "512GB": 85500, "1TB": 110000 } },
-      { name: "Burgundy", image: "18promax-burgundy-photo.webp", prices: { "256GB": 75000, "512GB": 85700, "1TB": 110000 } },
+      { name: "Black", image: "18promax-black-photo.webp", hit: true, prices: { "256GB eSIM": 69300, "512GB eSIM": 79200, "1TB eSIM": 103500 } },
+      { name: "Silver", image: "18promax-silver-photo.webp", prices: { "256GB": 75000, "512GB": 84500, "1TB": 108000, "256GB eSIM": 69300, "512GB eSIM": 79650 } },
+      { name: "Glacier", image: "18promax-glacier-photo.webp", prices: { "256GB": 75000, "512GB": 85500, "1TB": 110000, "256GB eSIM": 69300, "512GB eSIM": 79200 } },
+      { name: "Burgundy", image: "18promax-burgundy-photo.webp", prices: { "256GB": 75000, "512GB": 85700, "1TB": 110000, "256GB eSIM": 70200, "512GB eSIM": 79650 } },
     ] },
   { series: "iPhone 18 Pro", memory: { "256GB": null, "512GB": null, "1TB": null, "2TB": null },
-    description: "Смартфон Apple iPhone 18 Pro.\nSIM: Nano-SIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
+    description: "Смартфон Apple iPhone 18 Pro.\nSIM: Nano-SIM + eSIM. Варіанти з позначкою «eSIM» — тільки eSIM.\nНовий, запакований. Офіційна гарантія.",
     colors: [
       { name: "Black", image: "18pro-black-photo.webp", prices: { "256GB": 67050, "512GB": 76950, "1TB": 97650 } },
       { name: "Silver", image: "18pro-silver-photo.webp", prices: { "512GB": 83250 } },
-      { name: "Glacier", image: "18pro-glacier-photo.webp", prices: { "256GB": 67050, "1TB": 99000 } },
-      { name: "Burgundy", image: "18pro-burgundy-photo.webp", prices: { "256GB": 67050, "512GB": 80100, "1TB": 98550 } },
+      { name: "Glacier", image: "18pro-glacier-photo.webp", prices: { "256GB": 67050, "1TB": 99000, "256GB eSIM": 64350 } },
+      { name: "Burgundy", image: "18pro-burgundy-photo.webp", prices: { "256GB": 67050, "512GB": 80100, "1TB": 98550, "256GB eSIM": 64350 } },
     ] },
   { series: "iPhone Duo", memory: { "256GB": null, "512GB": 119250, "1TB": 156150, "2TB": null },
     description: "Смартфон Apple iPhone Duo.\nSIM: тільки eSIM.\nНовий, запакований. Офіційна гарантія.",
@@ -116,11 +116,11 @@ const MODELS = [
       { name: "Star White", image: "duo-star-white-photo.webp" },
     ] },
   { series: "iPhone 17 Pro Max", memory: { "256GB": null, "512GB": null, "1TB": null, "2TB": null },
-    description: "Смартфон Apple iPhone 17 Pro Max, 6.9\".\nSIM: Nano-SIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
+    description: "Смартфон Apple iPhone 17 Pro Max, 6.9\".\nSIM: Nano-SIM + eSIM. Варіанти з позначкою «eSIM» — тільки eSIM.\nНовий, запакований. Офіційна гарантія.",
     colors: [
       { name: "Cosmic Orange", image: "17promax-cosmic-orange-photo.webp", hit: true, prices: { "256GB": 59625, "512GB": 68850 } },
-      { name: "Deep Blue", image: "17promax-deep-blue-photo.webp", prices: { "256GB": 61200, "512GB": 69750, "2TB": 89100 } },
-      { name: "Silver", image: "17promax-silver-photo.webp", prices: { "512GB": 76500, "2TB": 90000 } },
+      { name: "Deep Blue", image: "17promax-deep-blue-photo.webp", prices: { "256GB": 61200, "512GB": 69750, "2TB": 89100, "256GB eSIM": 58275 } },
+      { name: "Silver", image: "17promax-silver-photo.webp", prices: { "512GB": 76500, "2TB": 90000, "256GB eSIM": 62100 } },
     ] },
   { series: "iPhone 17 Pro", memory: { "256GB": null, "512GB": null },
     description: "Смартфон Apple iPhone 17 Pro, 6.3\".\nSIM: Nano-SIM + eSIM.\nНовий, запакований. Офіційна гарантія.",
@@ -150,7 +150,7 @@ const MODELS = [
     description: "Смартфон Apple iPhone 17e, 6.1\".\nSIM: Nano-SIM + eSIM (варіант «eSIM» — тільки eSIM).\nНовий, запакований. Офіційна гарантія.",
     colors: [
       { name: "Black", image: "17e-black-photo.webp", prices: { "256GB": 38250 } },
-      { name: "White", image: "17e-white-photo.webp", prices: { "256GB": 37575, "256GB eSIM": 34650 } },
+      { name: "White", image: "17e-white-photo.webp", prices: { "256GB": 37575, "256GB eSIM": 33750 } },
       { name: "Soft Pink", image: "17e-soft-pink-photo.webp", prices: { "256GB": 37575 } },
     ] },
   { series: "iPhone 16", memory: { "128GB": 37125 },
@@ -309,7 +309,7 @@ const PRODUCTS = [
   {"id": 162, "category": "Apple Watch", "series": "Apple Watch Series 12", "name": "Apple Watch Series 12 46mm Black Aluminium, Black Sport Band M/L", "price": null, "oldPrice": null, "images": ["s12-46-black-photo.webp"], "specs": "GPS + Cellular • Black Sport Band M/L", "description": "Смарт-годинник Apple Watch Series 12, 46mm.\nКорпус: Black Aluminium.\nРемінець: Black Sport Band M/L.\nЗв'язок: GPS + Cellular (eSIM, працює без телефону).\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 163, "category": "Apple Watch", "series": "Apple Watch Series 12", "name": "Apple Watch Series 12 46mm Dark Bronze Aluminium, Olive Sport Band M/L", "price": 21150, "oldPrice": null, "images": ["s12-46-bronze-olive-photo.webp"], "specs": "GPS • Olive Sport Band M/L", "description": "Смарт-годинник Apple Watch Series 12, 46mm.\nКорпус: Dark Bronze Aluminium.\nРемінець: Olive Sport Band M/L.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 164, "category": "Apple Watch", "series": "Apple Watch Series 12", "name": "Apple Watch Series 12 46mm Light Gold Aluminium, Sand Sport Band M/L", "price": null, "oldPrice": null, "images": ["s12-46-gold-sand-photo.webp"], "specs": "GPS • Sand Sport Band M/L", "description": "Смарт-годинник Apple Watch Series 12, 46mm.\nКорпус: Light Gold Aluminium.\nРемінець: Sand Sport Band M/L.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 165, "category": "Apple Watch", "series": "Apple Watch Series 11", "name": "Apple Watch Series 11 42mm Space Gray Aluminium, Black Sport Band S/M", "price": null, "oldPrice": null, "images": ["apple-watch-series-11-space-gray-aluminium.webp"], "specs": "GPS • Black Sport Band S/M", "description": "Смарт-годинник Apple Watch Series 11, 42mm.\nКорпус: Space Gray Aluminium.\nРемінець: Black Sport Band S/M.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 166, "category": "Apple Watch", "series": "Apple Watch Series 11", "name": "Apple Watch Series 11 46mm Space Gray Aluminium, Black Sport Band M/L", "price": null, "oldPrice": null, "images": ["apple-watch-series-11-space-gray-aluminium.webp"], "specs": "GPS • Black Sport Band M/L", "description": "Смарт-годинник Apple Watch Series 11, 46mm.\nКорпус: Space Gray Aluminium.\nРемінець: Black Sport Band M/L.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
+  {"id": 165, "category": "Apple Watch", "series": "Apple Watch Series 11", "name": "Apple Watch Series 11 42mm Space Gray Aluminium, Black Sport Band S/M", "price": null, "oldPrice": null, "images": ["s11-spacegray-black-photo.webp"], "specs": "GPS • Black Sport Band S/M", "description": "Смарт-годинник Apple Watch Series 11, 42mm.\nКорпус: Space Gray Aluminium.\nРемінець: Black Sport Band S/M.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
+  {"id": 166, "category": "Apple Watch", "series": "Apple Watch Series 11", "name": "Apple Watch Series 11 46mm Space Gray Aluminium, Black Sport Band M/L", "price": 18450, "oldPrice": null, "images": ["s11-spacegray-black-photo.webp"], "specs": "GPS • Black Sport Band M/L", "description": "Смарт-годинник Apple Watch Series 11, 46mm.\nКорпус: Space Gray Aluminium.\nРемінець: Black Sport Band M/L.\nЗв'язок: GPS.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 167, "category": "Аксесуари", "name": "Apple EarPods USB-C", "price": null, "oldPrice": null, "images": ["apple-earpods-usb-c-white.webp"], "specs": "Дротові • USB-C • White", "description": "Дротові навушники Apple EarPods з роз'ємом USB-C.\nНові, запаковані. Оригінал.", "inStock": true},
 ];
