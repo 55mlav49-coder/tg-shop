@@ -253,6 +253,12 @@ const MODELS = [
       { name: "Blush", image: "neo-blush-photo.webp", prices: { "256GB": 36000, "512GB": 43200 } },
       { name: "Indigo", image: "neo-indigo-photo.webp", prices: { "256GB": 35550, "512GB": 41400 } },
     ] },
+  { series: "Mac mini", category: "Mac", unit: "variants", optLabel: "Пам'ять (RAM / SSD)", memory: {},
+    colors: [
+      { name: "M6 (2026)", image: "macmini-photo.webp", description: "Комп'ютер Apple Mac mini (2026).\nЧип M6, 12-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", prices: { "16GB / 512GB": 47700 } },
+      { name: "M4 (2024)", image: "macmini-photo.webp", description: "Комп'ютер Apple Mac mini (2024).\nЧип M4, 10-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", prices: { "16GB / 512GB": 45000 } },
+      { name: "M4 Pro (2024)", image: "macmini-photo.webp", description: "Комп'ютер Apple Mac mini (2024).\nЧип M4 Pro, 16-ядерний GPU.\nОперативна пам'ять 24GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", prices: { "24GB / 512GB": 81000 } },
+    ] },
 ];
 
 // Порядок моделей у списку (моделі, яких тут немає, — в кінці)
@@ -264,7 +270,6 @@ const SERIES_ORDER = ["MacBook Pro", "MacBook Air 13\"", "MacBook Air 15\"", "Ma
 const PRODUCTS = [
   // Каждая строка — один товар. series = модель (товары одной модели собираются в одну строку списка).
   // price: null = "Ціна в ЛС". Чтобы показать цену — впишите число, например price: 59999
-  {"id": 132, "category": "Mac", "series": "Mac mini", "name": "Mac mini M6 16GB/512GB Silver", "price": null, "oldPrice": null, "images": ["mac-mini-silver.webp"], "specs": "16GB RAM • 512GB SSD • 12-core GPU", "description": "Комп'ютер Apple Mac mini (2026).\nЧип M6, 12-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 133, "category": "AirPods", "series": "AirPods Max", "name": "AirPods Max (USB-C) Blue", "price": null, "oldPrice": null, "images": ["airpods-max-blue.webp"], "specs": "Накладні • ANC • USB-C • Blue", "description": "Бездротові навушники Apple AirPods Max (USB-C), колір Blue.\nНові, запаковані.\nОфіційна гарантія.", "inStock": true},
   {"id": 134, "category": "AirPods", "series": "AirPods Max", "name": "AirPods Max (USB-C) Starlight", "price": null, "oldPrice": null, "images": ["airpods-max-starlight.webp"], "specs": "Накладні • ANC • USB-C • Starlight", "description": "Бездротові навушники Apple AirPods Max (USB-C), колір Starlight.\nНові, запаковані.\nОфіційна гарантія.", "inStock": true},
   {"id": 135, "category": "AirPods", "series": "AirPods Max", "name": "AirPods Max 2 Blue", "price": null, "oldPrice": null, "images": ["airpods-max-blue.webp"], "specs": "Накладні • ANC • Blue", "description": "Бездротові навушники Apple AirPods Max 2, колір Blue.\nНові, запаковані.\nОфіційна гарантія.", "inStock": true},
