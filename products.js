@@ -246,6 +246,13 @@ const MODELS = [
       { name: "M5 Sky Blue", image: "mba-skyblue-photo.webp", description: "Ноутбук Apple MacBook Air (2026), 15\".\nЧип M5, 10-ядерний GPU.\nКолір: Sky Blue.\nОберіть конфігурацію: оперативна пам'ять / SSD.\nНовий, запакований. Офіційна гарантія.", prices: { "16GB / 512GB": 72900, "16GB / 1TB": 82350 } },
       { name: "M5 Starlight", image: "mba-starlight-photo.webp", description: "Ноутбук Apple MacBook Air (2026), 15\".\nЧип M5, 10-ядерний GPU.\nКолір: Starlight.\nОберіть конфігурацію: оперативна пам'ять / SSD.\nНовий, запакований. Офіційна гарантія.", prices: { "16GB / 512GB": 72900 } },
     ] },
+  { series: "MacBook Neo", category: "Mac", optLabel: "Накопичувач (SSD)", memory: { "256GB": null, "512GB": null },
+    description: "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro, 5-ядерний GPU, 8GB оперативної пам'яті.\nНовий, запакований. Офіційна гарантія.",
+    colors: [
+      { name: "Silver", image: "neo-silver-photo.webp", prices: { "256GB": 37350, "512GB": 43425 } },
+      { name: "Blush", image: "neo-blush-photo.webp", prices: { "256GB": 36000, "512GB": 43200 } },
+      { name: "Indigo", image: "neo-indigo-photo.webp", prices: { "256GB": 35550, "512GB": 41400 } },
+    ] },
 ];
 
 // Порядок моделей у списку (моделі, яких тут немає, — в кінці)
@@ -257,11 +264,6 @@ const SERIES_ORDER = ["MacBook Pro", "MacBook Air 13\"", "MacBook Air 15\"", "Ma
 const PRODUCTS = [
   // Каждая строка — один товар. series = модель (товары одной модели собираются в одну строку списка).
   // price: null = "Ціна в ЛС". Чтобы показать цену — впишите число, например price: 59999
-  {"id": 127, "category": "Mac", "series": "MacBook Neo", "name": "MacBook Neo 13\" A18 Pro 8GB/256GB Blush", "price": null, "oldPrice": null, "images": ["macbook-neo-blush.webp"], "specs": "13\" • 8GB RAM • 256GB SSD • 5-core GPU", "description": "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro, 5-ядерний GPU.\nОперативна пам'ять 8GB, SSD 256GB.\nКолір: Blush.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 128, "category": "Mac", "series": "MacBook Neo", "name": "MacBook Neo 13\" A18 Pro 8GB/256GB Indigo", "price": null, "oldPrice": null, "images": ["macbook-neo-indigo.webp"], "specs": "13\" • 8GB RAM • 256GB SSD • 5-core GPU", "description": "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro, 5-ядерний GPU.\nОперативна пам'ять 8GB, SSD 256GB.\nКолір: Indigo.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 129, "category": "Mac", "series": "MacBook Neo", "name": "MacBook Neo 13\" A18 Pro 8GB/256GB Silver", "price": null, "oldPrice": null, "images": ["macbook-neo-silver.webp"], "specs": "13\" • 8GB RAM • 256GB SSD • 5-core GPU", "description": "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro, 5-ядерний GPU.\nОперативна пам'ять 8GB, SSD 256GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 130, "category": "Mac", "series": "MacBook Neo", "name": "MacBook Neo 13\" A18 Pro 8GB/512GB Blush", "price": null, "oldPrice": null, "images": ["macbook-neo-blush.webp"], "specs": "13\" • 8GB RAM • 512GB SSD • 5-core GPU", "description": "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro, 5-ядерний GPU.\nОперативна пам'ять 8GB, SSD 512GB.\nКолір: Blush.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 131, "category": "Mac", "series": "MacBook Neo", "name": "MacBook Neo 13\" A18 Pro 8GB/512GB Silver", "price": null, "oldPrice": null, "images": ["macbook-neo-silver.webp"], "specs": "13\" • 8GB RAM • 512GB SSD", "description": "Ноутбук Apple MacBook Neo (2026), 13\".\nЧип A18 Pro.\nОперативна пам'ять 8GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 132, "category": "Mac", "series": "Mac mini", "name": "Mac mini M6 16GB/512GB Silver", "price": null, "oldPrice": null, "images": ["mac-mini-silver.webp"], "specs": "16GB RAM • 512GB SSD • 12-core GPU", "description": "Комп'ютер Apple Mac mini (2026).\nЧип M6, 12-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Silver.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 133, "category": "AirPods", "series": "AirPods Max", "name": "AirPods Max (USB-C) Blue", "price": null, "oldPrice": null, "images": ["airpods-max-blue.webp"], "specs": "Накладні • ANC • USB-C • Blue", "description": "Бездротові навушники Apple AirPods Max (USB-C), колір Blue.\nНові, запаковані.\nОфіційна гарантія.", "inStock": true},
   {"id": 134, "category": "AirPods", "series": "AirPods Max", "name": "AirPods Max (USB-C) Starlight", "price": null, "oldPrice": null, "images": ["airpods-max-starlight.webp"], "specs": "Накладні • ANC • USB-C • Starlight", "description": "Бездротові навушники Apple AirPods Max (USB-C), колір Starlight.\nНові, запаковані.\nОфіційна гарантія.", "inStock": true},
