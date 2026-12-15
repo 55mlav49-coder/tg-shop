@@ -189,12 +189,12 @@ const MODELS = [
       { name: "Sierra Blue", image: "iphone-13-pro-sierra-blue.webp" },
     ] },
   { series: "iPad Air 11\" M4", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null, "1TB": null },
-    description: "Планшет Apple iPad Air 11\" (M4), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
+    description: "Планшет Apple iPad Air 11\" (M4, 2026), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
     colors: [
-      { name: "Space Grey", image: "ipadair11-m4-space-grey.webp" },
-      { name: "Starlight", image: "ipadair11-m4-starlight.webp" },
-      { name: "Purple", image: "ipadair11-m4-purple.webp" },
-      { name: "Blue", image: "ipadair11-m4-blue.webp" },
+      { name: "Space Grey", image: "ipadair11-spacegrey-photo.webp", prices: { "128GB": 34425, "256GB": 41625 } },
+      { name: "Starlight", image: "ipadair11-starlight-photo.webp", prices: { "128GB": 34875 } },
+      { name: "Purple", image: "ipadair11-purple-photo.webp", prices: { "128GB": 34650 } },
+      { name: "Blue", image: "ipadair11-blue-photo.webp", prices: { "128GB": 34200, "256GB": 41400 } },
     ] },
   { series: "iPad Air 13\" M4 Cellular", category: "iPad", memory: { "256GB": null },
     description: "Планшет Apple iPad Air 13\" (M4), Wi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.",
@@ -203,10 +203,18 @@ const MODELS = [
       { name: "Purple", image: "ipadair13-m4-purple.webp" },
       { name: "Blue", image: "ipadair13-m4-blue.webp" },
     ] },
+  { series: "iPad 11 (A16)", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null },
+    description: "Планшет Apple iPad 11\" (A16, 2025), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
+    colors: [
+      { name: "Silver", image: "ipad-11-silver.webp" },
+      { name: "Pink", image: "ipad-11-pink.webp" },
+      { name: "Blue", image: "ipad-11-blue.webp", prices: { "128GB Wi-Fi + LTE": null } },
+      { name: "Yellow", image: "ipad-11-yellow.webp" },
+    ] },
 ];
 
 // Порядок моделей у списку (моделі, яких тут немає, — в кінці)
-const SERIES_ORDER = ["iPad Pro", "iPad Air 11\" M4", "iPad Air 13\" M4 Cellular", "iPad Air", "iPad 11"];
+const SERIES_ORDER = ["iPad Pro", "iPad Air 11\" M4", "iPad Air 13\" M4 Cellular", "iPad Air", "iPad 11 (A16)"];
 
 // ============================================================
 //  ІНШІ ТОВАРИ (iPad, Mac, AirPods, Apple Watch, Аксесуари)
@@ -233,17 +241,10 @@ const PRODUCTS = [
   {"id": 316, "category": "iPad", "series": "iPad Pro", "name": "iPad Pro 13\" M4 2TB Silver Nano-texture LTE", "price": 79650, "oldPrice": null, "images": ["ipadpro13-silver-photo.webp"], "specs": "13\" • 2TB • Wi-Fi + Cellular • Nano-texture скло", "description": "Планшет Apple iPad Pro (2024), 13\", чип M4.\nПам'ять: 2TB. Колір: Silver.\nWi-Fi + Cellular (SIM/eSIM).\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 317, "category": "iPad", "series": "iPad Pro", "name": "iPad Pro 13\" M4 2TB Space Black Nano-texture LTE", "price": 69750, "oldPrice": null, "images": ["ipadpro13-spaceblack-photo.webp"], "specs": "13\" • 2TB • Wi-Fi + Cellular • Nano-texture скло", "description": "Планшет Apple iPad Pro (2024), 13\", чип M4.\nПам'ять: 2TB. Колір: Space Black.\nWi-Fi + Cellular (SIM/eSIM).\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 101, "category": "iPad", "series": "iPad Air", "name": "iPad Air 13\" M4 128GB Blue", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "13\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad Air (2026), 13\", чип M4.\nПам'ять: 128GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 102, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Blue", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 103, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Starlight", "price": null, "oldPrice": null, "images": ["ipad-air-starlight.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Starlight.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 104, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M4 256GB Blue LTE", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "11\" • 256GB • Wi-Fi + Cellular", "description": "Планшет Apple iPad Air (2026), 11\", чип M4.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.", "inStock": true},
+  {"id": 102, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Blue", "price": 41175, "oldPrice": null, "images": ["ipadair11-blue-photo.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
+  {"id": 103, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Starlight", "price": 41175, "oldPrice": null, "images": ["ipadair11-starlight-photo.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Starlight.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
+  {"id": 104, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M4 256GB Blue LTE", "price": null, "oldPrice": null, "images": ["ipadair11-blue-photo.webp"], "specs": "11\" • 256GB • Wi-Fi + Cellular", "description": "Планшет Apple iPad Air (2026), 11\", чип M4.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 105, "category": "iPad", "series": "iPad Air", "name": "iPad Air 13\" M3 256GB Starlight", "price": null, "oldPrice": null, "images": ["ipad-air-starlight.webp"], "specs": "13\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 13\", чип M3.\nПам'ять: 256GB. Колір: Starlight.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 106, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 128GB Blue", "price": null, "oldPrice": null, "images": ["ipad-11-blue.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 128GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 107, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 128GB Blue LTE", "price": null, "oldPrice": null, "images": ["ipad-11-blue.webp"], "specs": "11\" • 128GB • Wi-Fi + Cellular", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 128GB. Колір: Blue.\nWi-Fi + Cellular (SIM/eSIM).\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 108, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 128GB Pink", "price": null, "oldPrice": null, "images": ["ipad-11-pink.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 128GB. Колір: Pink.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 109, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 128GB Silver", "price": null, "oldPrice": null, "images": ["ipad-11-silver.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 128GB. Колір: Silver.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 110, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 128GB Yellow", "price": null, "oldPrice": null, "images": ["ipad-11-yellow.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 128GB. Колір: Yellow.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 111, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 256GB Blue", "price": null, "oldPrice": null, "images": ["ipad-11-blue.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 112, "category": "iPad", "series": "iPad 11", "name": "iPad 11 11\" A16 256GB Silver", "price": null, "oldPrice": null, "images": ["ipad-11-silver.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad 11 (2025), 11\", чип A16.\nПам'ять: 256GB. Колір: Silver.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 113, "category": "Mac", "series": "MacBook Pro", "name": "MacBook Pro 14\" M5 16GB/512GB Space Black", "price": null, "oldPrice": null, "images": ["macbook-pro-space-black.webp"], "specs": "14\" • 16GB RAM • 512GB SSD • 10-core GPU", "description": "Ноутбук Apple MacBook Pro (2025), 14\".\nЧип M5, 10-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 114, "category": "Mac", "series": "MacBook Pro", "name": "MacBook Pro 16\" M5 Max 48GB/2TB Space Black", "price": null, "oldPrice": null, "images": ["macbook-pro-space-black.webp"], "specs": "16\" • 48GB RAM • 2TB SSD • 40-core GPU", "description": "Ноутбук Apple MacBook Pro (2026), 16\".\nЧип M5 Max, 40-ядерний GPU.\nОперативна пам'ять 48GB, SSD 2TB.\nКолір: Space Black.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 115, "category": "Mac", "series": "MacBook Air", "name": "MacBook Air 13\" M5 16GB/512GB Midnight", "price": null, "oldPrice": null, "images": ["macbook-air-midnight.webp"], "specs": "13\" • 16GB RAM • 512GB SSD • 8-core GPU", "description": "Ноутбук Apple MacBook Air (2026), 13\".\nЧип M5, 8-ядерний GPU.\nОперативна пам'ять 16GB, SSD 512GB.\nКолір: Midnight.\nНовий, запакований. Офіційна гарантія.", "hit": true, "inStock": true},
