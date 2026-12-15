@@ -517,6 +517,7 @@
     $("chips").innerHTML = ["Усі", ...CATS].map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
     const inCat = PRODUCTS.filter((p) => cat === "Усі" || p.category === cat);
     const series = cat === "Усі" ? [] : [...new Set(inCat.map((p) => p.series).filter(Boolean))];
+    if (typeof SERIES_ORDER !== "undefined") { const ix = (x) => { const k = SERIES_ORDER.indexOf(x); return k < 0 ? 1e6 : k; }; series.sort((a, b) => ix(a) - ix(b)); }
     if (!series.includes(sub)) sub = "Усі";
     // список моделей с аватарками
     if (series.length && sub === "Усі" && !query) {

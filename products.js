@@ -188,7 +188,18 @@ const MODELS = [
       { name: "Silver", image: "iphone-13-pro-silver.webp" },
       { name: "Sierra Blue", image: "iphone-13-pro-sierra-blue.webp" },
     ] },
+  { series: "iPad Air 11\" M4", category: "iPad", memory: { "128GB": null, "256GB": null, "512GB": null, "1TB": null },
+    description: "Планшет Apple iPad Air 11\" (M4), Wi-Fi.\nНовий, запакований. Офіційна гарантія.",
+    colors: [
+      { name: "Space Grey", image: "ipadair11-m4-space-grey.webp" },
+      { name: "Starlight", image: "ipadair11-m4-starlight.webp" },
+      { name: "Purple", image: "ipadair11-m4-purple.webp" },
+      { name: "Blue", image: "ipadair11-m4-blue.webp" },
+    ] },
 ];
+
+// Порядок моделей у списку (моделі, яких тут немає, — в кінці)
+const SERIES_ORDER = ["iPad Pro", "iPad Air 11\" M4", "iPad Air", "iPad 11"];
 
 // ============================================================
 //  ІНШІ ТОВАРИ (iPad, Mac, AirPods, Apple Watch, Аксесуари)
@@ -214,8 +225,6 @@ const PRODUCTS = [
   {"id": 315, "category": "iPad", "series": "iPad Pro", "name": "iPad Pro 13\" M4 2TB Space Black Nano-texture", "price": 63000, "oldPrice": null, "images": ["ipadpro13-spaceblack-photo.webp"], "specs": "13\" • 2TB • Wi-Fi • Nano-texture скло", "description": "Планшет Apple iPad Pro (2024), 13\", чип M4.\nПам'ять: 2TB. Колір: Space Black.\nWi-Fi.\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 316, "category": "iPad", "series": "iPad Pro", "name": "iPad Pro 13\" M4 2TB Silver Nano-texture LTE", "price": 79650, "oldPrice": null, "images": ["ipadpro13-silver-photo.webp"], "specs": "13\" • 2TB • Wi-Fi + Cellular • Nano-texture скло", "description": "Планшет Apple iPad Pro (2024), 13\", чип M4.\nПам'ять: 2TB. Колір: Silver.\nWi-Fi + Cellular (SIM/eSIM).\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 317, "category": "iPad", "series": "iPad Pro", "name": "iPad Pro 13\" M4 2TB Space Black Nano-texture LTE", "price": 69750, "oldPrice": null, "images": ["ipadpro13-spaceblack-photo.webp"], "specs": "13\" • 2TB • Wi-Fi + Cellular • Nano-texture скло", "description": "Планшет Apple iPad Pro (2024), 13\", чип M4.\nПам'ять: 2TB. Колір: Space Black.\nWi-Fi + Cellular (SIM/eSIM).\nЕкран з антибліковим покриттям Nano-texture.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
-  {"id": 99, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M4 128GB Blue", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad Air (2026), 11\", чип M4.\nПам'ять: 128GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "hit": true, "inStock": true},
-  {"id": 100, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M4 128GB Starlight", "price": null, "oldPrice": null, "images": ["ipad-air-starlight.webp"], "specs": "11\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad Air (2026), 11\", чип M4.\nПам'ять: 128GB. Колір: Starlight.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 101, "category": "iPad", "series": "iPad Air", "name": "iPad Air 13\" M4 128GB Blue", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "13\" • 128GB • Wi-Fi", "description": "Планшет Apple iPad Air (2026), 13\", чип M4.\nПам'ять: 128GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 102, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Blue", "price": null, "oldPrice": null, "images": ["ipad-air-blue.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Blue.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
   {"id": 103, "category": "iPad", "series": "iPad Air", "name": "iPad Air 11\" M3 256GB Starlight", "price": null, "oldPrice": null, "images": ["ipad-air-starlight.webp"], "specs": "11\" • 256GB • Wi-Fi", "description": "Планшет Apple iPad Air (2025), 11\", чип M3.\nПам'ять: 256GB. Колір: Starlight.\nWi-Fi.\nНовий, запакований. Офіційна гарантія.", "inStock": true},
