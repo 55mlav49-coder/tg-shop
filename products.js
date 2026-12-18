@@ -62,7 +62,7 @@ const WHEEL = [
   { label: "Чохол",                short: "Чохол",      icon: "📱", weight: 30 },
   { label: "Кабель USB-C",         short: "Кабель",     icon: "🔌", weight: 25 },
   { label: "Знижка 500 ₴",         short: "-500₴",      icon: "💰", weight: 10 },
-  { label: "Скло + чохол",         short: "Скло+чохол", icon: "🎁", weight: 5  },
+  { label: "Кабель + чохол",       short: "Кабель+чохол", icon: "🎁", weight: 5  },
 ];
 
 const REVIEWS = [
