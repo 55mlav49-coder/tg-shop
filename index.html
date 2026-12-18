@@ -76,6 +76,28 @@
   .dots i { width: 6px; height: 6px; border-radius: 3px; background: #333; transition: all .25s; }
   .dots i.on { width: 20px; background: var(--accent); }
 
+  /* ---------- новорічна акція: колесо ---------- */
+  .ny { margin: -8px 16px 24px; border-radius: var(--r); border: 1px solid rgba(255,255,255,.14); position: relative; overflow: hidden;
+    padding: 20px 18px; display: flex; align-items: center; gap: 14px; min-height: 168px;
+    background: radial-gradient(90% 120% at 100% 50%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #161616, #050505); }
+  .ny .txt { flex: 1; position: relative; z-index: 1; }
+  .ny .badge { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+    background: #fff; color: #000; padding: 4px 9px; border-radius: 8px; margin-bottom: 10px; }
+  .ny h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.1; font-weight: 900; }
+  .ny p { margin: 0 0 14px; color: #bdbdbd; font-size: 13px; line-height: 1.35; }
+  .ny .won { margin: 0 0 14px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .ny .won b { display: block; font-size: 18px; }
+  .ny .go { background: #fff; color: #000; font-weight: 800; font-size: 14px; padding: 11px 16px; border-radius: 12px; }
+  .ny .mw { width: 120px; height: 120px; flex-shrink: 0; position: relative; z-index: 1; }
+  .ny .mw canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 4px #111, 0 0 0 5px rgba(255,255,255,.2); animation: nyspin 14s linear infinite; }
+  .ny .mw::before { content: ""; position: absolute; left: 50%; top: -8px; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 16px solid #fff; z-index: 2; }
+  .ny .mw::after { content: "🎁"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 34px; height: 34px; border-radius: 50%;
+    background: #000; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  @keyframes nyspin { to { transform: rotate(360deg); } }
+  .ny .snow { position: absolute; inset: 0; pointer-events: none; }
+  .ny .snow i { position: absolute; top: -10px; color: rgba(255,255,255,.7); font-style: normal; animation: nysnow linear infinite; }
+  @keyframes nysnow { to { transform: translateY(200px) rotate(180deg); } }
+
   /* ---------- category tiles ---------- */
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; text-align: left;
@@ -257,6 +279,7 @@
   <div id="page-home">
     <div class="banners" id="banners"></div>
     <div class="dots" id="dots"></div>
+    <div class="ny hide" id="nyPromo"></div>
     <section>
       <div class="h"><h2>З чого почнемо?</h2></div>
       <div class="tiles" id="tiles"></div>
@@ -317,6 +340,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script>document.write('<script src="wheel.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (() => {
   // ================= настройки по умолчанию (перекрываются в products.js) =================
@@ -482,7 +506,34 @@
     else if (b.link) inTG ? (/^https:\/\/t\.me\//.test(b.link) ? tg.openTelegramLink(b.link) : tg.openLink(b.link)) : window.open(b.link, "_blank");
     else go("catalog");
   }
+  // ---------- 🎄 новорічне колесо ----------
+  const PROMO = typeof WHEEL_PROMO !== "undefined" ? WHEEL_PROMO : {};
+  const promoOn = () => !!window.KnopkaWheel && (!PROMO.until || Date.now() < new Date(PROMO.until + "T23:59:59").getTime());
+  let wheelPrize = null;
+  if (window.KnopkaWheel) KnopkaWheel.getSaved().then((p) => { if (p && p.label) { wheelPrize = p; renderPromo(); } });
+  function renderPromo() {
+    const el = $("nyPromo"); if (!el) return;
+    el.classList.toggle("hide", !promoOn()); if (!promoOn()) return;
+    const snow = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;font-size:${8 + (i % 3) * 3}px;animation-duration:${5 + (i % 5)}s;animation-delay:-${i * 0.7}s">❄</i>`).join("");
+    el.innerHTML = `<div class="snow">${snow}</div>
+      <div class="txt"><span class="badge">🎄 ${esc(PROMO.title || "Новорічна акція")}</span>
+        ${wheelPrize
+          ? `<div class="won">Ваш подарунок:<b>${esc(wheelPrize.icon || "🎁")} ${esc(wheelPrize.label)}</b><span style="color:#8a8a8a;font-size:12px;font-weight:600">Додасться до замовлення • ${esc(wheelPrize.code)}</span></div>
+             <button class="go" data-act="tocatalog">Обрати техніку ›</button>`
+          : `<h3>Колесо подарунків</h3><p>${esc(PROMO.text || "Крутни колесо та отримай подарунок до замовлення")}</p>
+             <button class="go" data-act="wheel">Крутити колесо ›</button>`}
+      </div>
+      <div class="mw" data-act="${wheelPrize ? "tocatalog" : "wheel"}"><canvas></canvas></div>`;
+    KnopkaWheel.drawTo(el.querySelector("canvas"));
+  }
+  function spinFromHome() {
+    KnopkaWheel.open({ title: "🎄 Новорічне колесо", subtitle: "Крутніть колесо — подарунок додасться<br>до вашого замовлення 🎁",
+      button: "Обрати техніку", note: "Подарунок автоматично додасться до замовлення.<br>Менеджер підтвердить його при оформленні." })
+      .then((p) => { if (p) { wheelPrize = p; renderPromo(); go("catalog"); } else KnopkaWheel.getSaved().then((s) => { if (s) { wheelPrize = s; renderPromo(); } }); });
+  }
+
   function renderHome() {
+    renderPromo();
     const n = (c) => PRODUCTS.filter((p) => p.category === c).length;
     $("tiles").innerHTML = CATS.map((c, i) => `
       <button class="tile ${CATS.length % 2 && i === CATS.length - 1 ? "wide" : ""}" data-cat="${esc(c)}">
@@ -659,7 +710,7 @@
         ${delivery !== "Самовивіз" ? `<div class="field"><label>Місто, відділення / адреса</label><input id="i-city" value="${esc(form.city)}"></div>` : ""}
         <div class="field"><label>Коментар</label><textarea id="i-comment" placeholder="Колір, пам'ять, питання...">${esc(form.comment)}</textarea></div>
         <div class="total"><span>До сплати</span><span>${totalText()}</span></div>
-        <div class="note">Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
+        <div class="note">${!promoOn() ? "" : wheelPrize ? `🎁 Ваш подарунок «${esc(wheelPrize.label)}» буде додано до замовлення.<br>` : "🎄 Після підтвердження — новорічне колесо подарунків: знижка, скло або чохол.<br>"}Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
       F.innerHTML = `<button class="btn" data-act="submit">Підтвердити замовлення</button>`;
     }
     if (sheet === "filter") {
@@ -689,17 +740,28 @@
     const order = { items: items().map((x) => [x.p.id, x.title, x.q, x.price]), total: total(),
       name: form.name, phone: form.phone, delivery, city: delivery === "Самовивіз" ? "" : form.city, comment: form.comment };
 
+    // 🎡 колесо бонусів: спочатку крутимо, потім надсилаємо замовлення
+    if (promoOn() && !wheelPrize) {
+      KnopkaWheel.open().then((p) => { if (p) { wheelPrize = p; submit(); } });
+      return;
+    }
+    if (wheelPrize) order.bonus = `${wheelPrize.label} (код ${wheelPrize.code})`;
+    const doneWheel = () => { if (window.KnopkaWheel) KnopkaWheel.consume(); wheelPrize = null; };
+
     // sendData работает, только если магазин открыт reply-кнопкой бота (initData пустой)
     if (inTG && !tg.initData) {
       try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
       cart = {}; store("cart", cart);
+      doneWheel();
       tg.sendData(JSON.stringify(order));
       return;
     }
     const text = `Замовлення:\n` + order.items.map((i) => `• ${i[1]} × ${i[2]}`).join("\n") +
-      `\nРазом: ${totalText()}\n${order.name}, ${order.phone}\n${order.delivery} ${order.city}\n${order.comment}`;
+      `\nРазом: ${totalText()}\n${order.name}, ${order.phone}\n${order.delivery} ${order.city}\n${order.comment}` +
+      (order.bonus ? `\n🎁 Бонус з колеса: ${order.bonus}` : "");
     const link = `https://t.me/${S.managerUsername}?text=${encodeURIComponent(text)}`;
     if (inTG) tg.openTelegramLink(link); else window.open(link, "_blank");
+    doneWheel();
     cart = {}; store("cart", cart); sheet = "done"; renderSheet(); refresh();
   }
 
@@ -732,6 +794,7 @@
     if (d.seg) { readForm(); delivery = d.seg; haptic(); return renderSheet(); }
     if (d.act === "checkout") return openSheet("checkout");
     if (d.act === "submit") return submit();
+    if (d.act === "wheel") return spinFromHome();
     if (d.act === "close") return closeSheet();
     if (d.act === "tocatalog") { closeSheet(); return go("catalog"); }
   });
