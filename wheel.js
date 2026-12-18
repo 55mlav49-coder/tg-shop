@@ -68,7 +68,7 @@
   .kw-h{font-size:24px;font-weight:800;text-align:center;letter-spacing:-.3px;margin:0 0 6px}
   .kw-s{font-size:14px;color:#8a8a8a;text-align:center;margin:0 0 22px;line-height:1.4}
   .kw-wrap{position:relative;width:min(84vw,360px);aspect-ratio:1}
-  .kw-wrap canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 6px #111,0 0 0 7px rgba(255,255,255,.18),0 20px 60px rgba(255,255,255,.06)}
+  .kw-wrap canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 40px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.6)}
   .kw-pin{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;
     border-top:30px solid #fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));z-index:2}
   .kw-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;background:#000;color:#fff;
@@ -89,32 +89,54 @@
   function injectCss() { if (document.getElementById("kw-css")) return; const s = document.createElement("style"); s.id = "kw-css"; s.textContent = css; document.head.appendChild(s); }
 
   // ---------- малювання колеса ----------
+  // секторы: кожен приз повторюється, щоб секторів було парно і ≥ 8 (чорний/білий чергуються)
+  const REP = (() => { const n = PRIZES.length; let r = n < 8 ? Math.ceil(8 / n) : 1; if ((n * r) % 2) r++; return r; })();
+  const SEGS = Array.from({ length: PRIZES.length * REP }, (_, j) => j % PRIZES.length);
+  const FONT = (px) => `800 ${px}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`;
+  const lines = (p) => String(p.short || p.label).split("\n");
+
   function draw(cv, rot) {
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth;
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 120;
     if (cv.width !== Math.round(W * dpr)) { cv.width = cv.height = Math.round(W * dpr); }
-    const c = cv.getContext("2d"), R = cv.width / 2, n = PRIZES.length, seg = Math.PI * 2 / n;
+    const c = cv.getContext("2d"), R = cv.width / 2, n = SEGS.length, seg = Math.PI * 2 / n;
+    const Rs = R * 0.9;                                   // радіус секторів (далі — обід)
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     c.translate(R, R);
-    for (let i = 0; i < n; i++) {
-      const a0 = rot + i * seg - Math.PI / 2, odd = n % 2 && i === n - 1, dark = i % 2 === 0;
-      c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, a0, a0 + seg); c.closePath();
-      c.fillStyle = odd ? "#3a3a3a" : dark ? "#0b0b0b" : "#ffffff"; c.fill();
-      c.strokeStyle = dark ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.08)"; c.lineWidth = 1 * dpr; c.stroke();
-      // текст
+
+    // обід
+    const rim = c.createLinearGradient(0, -R, 0, R); rim.addColorStop(0, "#2a2a2a"); rim.addColorStop(1, "#0a0a0a");
+    c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fillStyle = rim; c.fill();
+
+    // єдиний розмір шрифту для всіх підписів
+    const maxW = Rs * 0.5, lineH = 1.08;
+    let fs = Rs * 0.13;
+    const fits = (f) => { c.font = FONT(f); return PRIZES.every((p) => { const L = lines(p); return L.every((t) => c.measureText(t).width <= maxW) && L.length * f * lineH <= 2 * Math.sin(seg / 2) * Rs * 0.62 * 0.95; }); };
+    while (fs > Rs * 0.05 && !fits(fs)) fs -= 0.5;
+
+    for (let j = 0; j < n; j++) {
+      const a0 = rot + j * seg - Math.PI / 2, dark = j % 2 === 0, p = PRIZES[SEGS[j]];
+      c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, Rs, a0, a0 + seg); c.closePath();
+      const g = c.createRadialGradient(0, 0, Rs * 0.15, 0, 0, Rs);
+      if (dark) { g.addColorStop(0, "#262626"); g.addColorStop(1, "#050505"); } else { g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#d6d6d6"); }
+      c.fillStyle = g; c.fill();
+      c.strokeStyle = "rgba(255,255,255,.22)"; c.lineWidth = 1.2 * dpr; c.stroke();
+
       c.save(); c.rotate(a0 + seg / 2);
-      c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = dark || odd ? "#fff" : "#000";
-      const p = PRIZES[i], txt = p.short || p.label;
-      let fs = R * 0.095; c.font = `800 ${fs}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`;
-      const maxW = R * 0.56; while (c.measureText(txt).width > maxW && fs > R * 0.05) { fs -= 1; c.font = `800 ${fs}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`; }
-      c.fillText(txt, R * 0.88, 0);
+      c.font = FONT(fs); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = dark ? "#fff" : "#000";
+      const L = lines(p), cx = Rs * 0.62;
+      L.forEach((t, k) => c.fillText(t, cx, (k - (L.length - 1) / 2) * fs * lineH));
       c.restore();
     }
-    // точки по краю
-    for (let i = 0; i < n * 2; i++) {
-      const a = rot + i * seg / 2 - Math.PI / 2;
-      c.beginPath(); c.arc(Math.cos(a) * R * 0.955, Math.sin(a) * R * 0.955, R * 0.016, 0, Math.PI * 2);
-      c.fillStyle = i % 2 ? "#888" : "#fff"; c.fill();
+    // лампочки на ободі
+    const bulbs = n * 2;
+    for (let i = 0; i < bulbs; i++) {
+      const a = rot + i * Math.PI * 2 / bulbs - Math.PI / 2, x = Math.cos(a) * R * 0.95, y = Math.sin(a) * R * 0.95;
+      c.beginPath(); c.arc(x, y, R * 0.018, 0, Math.PI * 2);
+      c.fillStyle = i % 2 ? "#ffffff" : "#7a7a7a"; c.shadowColor = i % 2 ? "rgba(255,255,255,.9)" : "transparent"; c.shadowBlur = i % 2 ? R * 0.04 : 0; c.fill();
     }
+    c.shadowBlur = 0;
+    // тонка внутрішня лінія
+    c.beginPath(); c.arc(0, 0, Rs, 0, Math.PI * 2); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1.5 * dpr; c.stroke();
   }
 
   function confetti() {
@@ -169,9 +191,10 @@
       const spin = () => {
         if (spinning || won) return; spinning = true; hap.tap();
         hub.disabled = sb.disabled = true;
-        const n = PRIZES.length, seg = Math.PI * 2 / n, idx = pickIndex();
+        const n = SEGS.length, seg = Math.PI * 2 / n, idx = pickIndex();
+        const cand = SEGS.map((v, j) => (v === idx ? j : -1)).filter((j) => j >= 0), sj = cand[Math.floor(Math.random() * cand.length)];
         const frac = 0.18 + Math.random() * 0.64;                    // не на самій межі сектора
-        const target = (Math.PI * 2 - (idx * seg + frac * seg)) % (Math.PI * 2);
+        const target = (Math.PI * 2 - (sj * seg + frac * seg)) % (Math.PI * 2);
         const from = rot, to = from - (from % (Math.PI * 2)) + Math.PI * 2 * 7 + target;
         const dur = 5200, t0 = performance.now(); let lastSeg = -1;
         const ease = (t) => 1 - Math.pow(1 - t, 4);
