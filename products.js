@@ -53,19 +53,16 @@ const SHOP = {
 // ============================================================
 const WHEEL_PROMO = {
   title: "Новорічна акція",
-  text: "Крутни колесо — і забирай подарунок до замовлення: скло, чохол або знижку до 10%",
+  text: "Крутни колесо — і забирай подарунок до замовлення: скло, чохол, кабель або знижку 500 ₴",
   until: "2027-01-15",          // до якої дати діє акція (після неї колесо зникне)
 };
 
 const WHEEL = [
-  { label: "Знижка 3%",     short: "-3%",        icon: "🏷", weight: 25 },
-  { label: "Захисне скло (500 ₴)", short: "Скло 500₴", icon: "🛡", weight: 25 },
-  { label: "Знижка 5%",     short: "-5%",        icon: "💸", weight: 10 },
-  { label: "Чохол",         short: "Чохол",      icon: "📱", weight: 18 },
-  { label: "Знижка 500 ₴",  short: "-500₴",      icon: "💰", weight: 4  },
-  { label: "Кабель USB-C",  short: "Кабель",     icon: "🔌", weight: 15 },
-  { label: "Знижка 10%",    short: "-10%",       icon: "🔥", weight: 1  },
-  { label: "Скло + чохол",  short: "Скло+чохол", icon: "🎁", weight: 2  },
+  { label: "Захисне скло (500 ₴)", short: "Скло 500₴",  icon: "🛡", weight: 30 },
+  { label: "Чохол",                short: "Чохол",      icon: "📱", weight: 30 },
+  { label: "Кабель USB-C",         short: "Кабель",     icon: "🔌", weight: 25 },
+  { label: "Знижка 500 ₴",         short: "-500₴",      icon: "💰", weight: 10 },
+  { label: "Скло + чохол",         short: "Скло+чохол", icon: "🎁", weight: 5  },
 ];
 
 const REVIEWS = [

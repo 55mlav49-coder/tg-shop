@@ -96,13 +96,13 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     c.translate(R, R);
     for (let i = 0; i < n; i++) {
-      const a0 = rot + i * seg - Math.PI / 2, dark = i % 2 === 0;
+      const a0 = rot + i * seg - Math.PI / 2, odd = n % 2 && i === n - 1, dark = i % 2 === 0;
       c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, a0, a0 + seg); c.closePath();
-      c.fillStyle = dark ? "#0b0b0b" : "#ffffff"; c.fill();
+      c.fillStyle = odd ? "#3a3a3a" : dark ? "#0b0b0b" : "#ffffff"; c.fill();
       c.strokeStyle = dark ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.08)"; c.lineWidth = 1 * dpr; c.stroke();
       // текст
       c.save(); c.rotate(a0 + seg / 2);
-      c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = dark ? "#fff" : "#000";
+      c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = dark || odd ? "#fff" : "#000";
       const p = PRIZES[i], txt = p.short || p.label;
       let fs = R * 0.095; c.font = `800 ${fs}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`;
       const maxW = R * 0.56; while (c.measureText(txt).width > maxW && fs > R * 0.05) { fs -= 1; c.font = `800 ${fs}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`; }

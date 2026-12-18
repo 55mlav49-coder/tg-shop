@@ -710,7 +710,7 @@
         ${delivery !== "Самовивіз" ? `<div class="field"><label>Місто, відділення / адреса</label><input id="i-city" value="${esc(form.city)}"></div>` : ""}
         <div class="field"><label>Коментар</label><textarea id="i-comment" placeholder="Колір, пам'ять, питання...">${esc(form.comment)}</textarea></div>
         <div class="total"><span>До сплати</span><span>${totalText()}</span></div>
-        <div class="note">${!promoOn() ? "" : wheelPrize ? `🎁 Ваш подарунок «${esc(wheelPrize.label)}» буде додано до замовлення.<br>` : "🎄 Після підтвердження — новорічне колесо подарунків: знижка, скло або чохол.<br>"}Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
+        <div class="note">${!promoOn() ? "" : wheelPrize ? `🎁 Ваш подарунок «${esc(wheelPrize.label)}» буде додано до замовлення.<br>` : "🎄 Після підтвердження — новорічне колесо подарунків: скло, чохол, кабель або знижка 500 ₴.<br>"}Менеджер зв'яжеться з вами для підтвердження замовлення та оплати.</div>`;
       F.innerHTML = `<button class="btn" data-act="submit">Підтвердити замовлення</button>`;
     }
     if (sheet === "filter") {
