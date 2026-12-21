@@ -367,7 +367,7 @@
       const mo = (z) => { const x = /(\d+)\s*(GB|TB)/i.exec(z); return x ? (+x[1]) * (x[2].toUpperCase() === "TB" ? 1024 : 1) : 1e9; };
       if (!m.unit) memory.sort((a, b) => (a.size.includes("eSIM") - b.size.includes("eSIM")) || (mo(a.size) - mo(b.size)));
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
-        images: col.images || (col.image ? [col.image] : []), specs: !m.unit ? [...new Set(memory.map((x) => x.size.split(" ")[0]))].join(" / ") + (memory.some((x) => / eSIM| активований| Wi-Fi/.test(x.size)) ? " + інші варіанти" : "") : memory.length <= 2 ? memory.map((x) => x.size).join(" / ") : memory.length + " " + (memory.length % 10 >= 2 && memory.length % 10 <= 4 && (memory.length % 100 < 12 || memory.length % 100 > 14) ? "конфігурації" : "конфігурацій"),
+        images: col.images || (col.image ? [col.image] : []), emoji: col.emoji || m.emoji || "", specs: !m.unit ? [...new Set(memory.map((x) => x.size.split(" ")[0]))].join(" / ") + (memory.some((x) => / eSIM| активований| Wi-Fi/.test(x.size)) ? " + інші варіанти" : "") : memory.length <= 2 ? memory.map((x) => x.size).join(" / ") : memory.length + " " + (memory.length % 10 >= 2 && memory.length % 10 <= 4 && (memory.length % 100 < 12 || memory.length % 100 > 14) ? "конфігурації" : "конфігурацій"),
         description: col.description || m.description || "", inStock: col.inStock !== false, hit: !!col.hit, unit: m.unit || "colors", group: m.group || "", optLabel: m.optLabel || "" });
     }));
     PRODUCTS.unshift(...add);
