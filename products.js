@@ -102,7 +102,7 @@ const BANNERS = [
 // ============================================================
 //  ТОВАРЫ
 //  id — уникальный номер • category — одна из CATEGORIES
-//  price: null = "Ціна в ЛС" • oldPrice — старая цена (скидка)
+//  price: null = "Купити під замовлення" • oldPrice — старая цена (скидка)
 //  images: ["iphone16pro-1.jpg", "iphone16pro-2.jpg"] — фото (можно несколько)
 //  emoji — если фото нет • hit: true = в «Хіти продажу» • isNew: true = в «Новинки»
 //  inStock: false = «Під замовлення»
@@ -291,7 +291,7 @@ const SERIES_ORDER = ["AirPods Pro 3", "AirPods Pro 2", "AirPods Max 2", "AirPod
 // ============================================================
 const PRODUCTS = [
   // Каждая строка — один товар. series = модель (товары одной модели собираются в одну строку списка).
-  // price: null = "Ціна в ЛС". Чтобы показать цену — впишите число, например price: 59999
+  // price: null = "Купити під замовлення". Чтобы показать цену — впишите число, например price: 59999
   {"id": 400, "category": "AirPods", "series": "AirPods Pro 3", "name": "AirPods Pro 3", "price": null, "oldPrice": null, "images": ["airpodspro3-photo.webp"], "specs": "ANC • USB-C • White", "description": "Бездротові навушники Apple AirPods Pro 3.\nАктивне шумозаглушення, кейс USB-C.\nНові, запаковані. Офіційна гарантія.", "inStock": true},
   {"id": 401, "category": "AirPods", "series": "AirPods Pro 2", "name": "AirPods Pro 2 (USB-C, MagSafe)", "price": null, "oldPrice": null, "images": ["airpodspro2-photo.webp"], "specs": "ANC • MagSafe • USB-C • White", "description": "Бездротові навушники Apple AirPods Pro 2 з кейсом MagSafe (USB-C).\nАктивне шумозаглушення.\nНові, запаковані. Офіційна гарантія.", "inStock": true},
   {"id": 402, "category": "AirPods", "series": "AirPods Max 2", "group": "AirPods Max", "name": "AirPods Max 2 Blue", "price": null, "oldPrice": null, "images": ["apmax2-blue-photo.webp"], "specs": "Накладні • ANC • Blue", "description": "Бездротові навушники Apple AirPods Max 2, колір Blue.\nНові, запаковані. Офіційна гарантія.", "inStock": true},

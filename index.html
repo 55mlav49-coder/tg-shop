@@ -238,6 +238,8 @@
   .gallery::-webkit-scrollbar { display: none; }
   .gallery .pic { flex: 0 0 100%; scroll-snap-align: center; font-size: 110px; }
   .big-price { font-size: 28px; font-weight: 900; }
+  .to-order { font-size: 13px; font-weight: 800; white-space: normal; line-height: 1.15; }
+  .big-price .to-order { font-size: 20px; }
   .memlbl { font-size: 13px; color: var(--hint); margin: 16px 0 8px; }
   .mem { display: flex; flex-wrap: wrap; gap: 8px; }
   .mem button { padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; }
@@ -406,7 +408,8 @@
   };
   const fmt = (n) => Math.round(n).toLocaleString("uk-UA").replace(/[  ,]/g, " ") + " " + S.currency;
   const memPrices = (p) => (p.memory || []).map((m) => m.price).filter((x) => x != null);
-  const priceText = (p) => p.memory ? (memPrices(p).length ? (p.memory.length === 1 ? "" : "від ") + fmt(Math.min(...memPrices(p))) : "Ціна в ЛС") : p.price == null ? "Ціна в ЛС" : fmt(p.price);
+  const TO_ORDER = `<span class="to-order">Купити під замовлення</span>`;
+  const priceText = (p) => p.memory ? (memPrices(p).length ? (p.memory.length === 1 ? "" : "від ") + fmt(Math.min(...memPrices(p))) : TO_ORDER) : p.price == null ? TO_ORDER : fmt(p.price);
   const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
@@ -681,7 +684,7 @@
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
         ${p.memory ? `<div class="memlbl">${esc(p.optLabel || "Пам'ять")}</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
         <div class="desc">${esc(p.description)}</div>
-        <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? "Ціна в ЛС" : fmt(pr)}</div>`;
+        <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? TO_ORDER : fmt(pr)}</div>`;
       const q = cart[key] || 0;
       F.innerHTML = `<div style="display:flex;gap:10px">
         <button class="btn ghost" style="width:58px;flex-shrink:0" data-fav="${p.id}" style="font-size:22px">${favs.includes(p.id) ? "♥" : "♡"}</button>
@@ -692,7 +695,7 @@
       const it = items();
       B.innerHTML = `<h2>Кошик</h2>` + (it.length ? it.map((x) => `
         <div class="line"><div class="mini">${pic(x.p)}</div>
-          <div class="t"><div>${esc(x.title)}</div><div>${x.price == null ? "Ціна в ЛС" : fmt(x.price)}</div></div>
+          <div class="t"><div>${esc(x.title)}</div><div>${x.price == null ? TO_ORDER : fmt(x.price)}</div></div>
           <div class="qty"><button data-minus="${x.k}">−</button><span>${x.q}</span><button data-plus="${x.k}">+</button></div></div>`).join("") +
         `<div class="total"><span>Разом</span><span>${totalText()}</span></div>${askPrice() ? `<div class="note">* Ціну частини товарів уточнить менеджер</div>` : ""}`
         : emptyBox("🛒", "Кошик порожній<br>Додайте товари з каталогу"));
