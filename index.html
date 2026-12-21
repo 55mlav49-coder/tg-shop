@@ -142,6 +142,13 @@
   .qty span { min-width: 14px; text-align: center; font-weight: 700; font-size: 14px; }
   .stock { font-size: 11px; font-weight: 600; color: var(--ok); }
   .stock.out { color: var(--hint); }
+  .fast { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 3px 8px; border-radius: 8px;
+    background: rgba(255,159,10,.14); color: #ff9f0a; font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .fast-box { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 11px 13px; border-radius: 14px;
+    background: rgba(255,159,10,.1); border: 1px solid rgba(255,159,10,.25); }
+  .fast-box .ic { font-size: 20px; }
+  .fast-box b { display: block; color: #ff9f0a; font-size: 14px; }
+  .fast-box span { color: var(--hint); font-size: 12px; }
 
   /* ---------- catalog ---------- */
   .ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -409,6 +416,10 @@
   const fmt = (n) => Math.round(n).toLocaleString("uk-UA").replace(/[  ,]/g, " ") + " " + S.currency;
   const memPrices = (p) => (p.memory || []).map((m) => m.price).filter((x) => x != null);
   const TO_ORDER = `<span class="to-order">Купити під замовлення</span>`;
+  // ⚡ «Забрати сьогодні» — для товарів в наявності з ціною (текст у SHOP в products.js)
+  const FAST = Object.assign({ title: "Забрати сьогодні", text: "Відправка в день замовлення" }, S.fast || {});
+  const hasPrice = (p) => p.memory ? p.memory.some((m) => m.price != null) : p.price != null;
+  const fastTag = (p) => FAST.title && p.inStock !== false && hasPrice(p) ? `<div class="fast">⚡ ${esc(FAST.title)}</div>` : "";
   const toOrderBtn = (p) => p.memory ? TO_ORDER : `<span class="to-order" data-ask="${p.id}">Купити під замовлення ›</span>`;
   const priceText = (p) => p.memory ? (memPrices(p).length ? (p.memory.length === 1 ? "" : "від ") + fmt(Math.min(...memPrices(p))) : TO_ORDER) : p.price == null ? toOrderBtn(p) : fmt(p.price);
   // «Купити під замовлення» → чат з менеджером з готовим повідомленням
@@ -485,6 +496,7 @@
         <div class="name">${esc(p.name)}</div>
         <div class="specs">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
+        ${fastTag(p)}
         <div class="row"><div class="price">${sale ? `<span class="old">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>${controls(p)}</div>
       </div></div>`;
   }
@@ -690,6 +702,7 @@
         <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
         <div class="specs" style="font-size:14px">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
+        ${FAST.title && p.inStock !== false && pr != null ? `<div class="fast-box"><div class="ic">⚡</div><div><b>${esc(FAST.title)}</b><span>${esc(FAST.text)}</span></div></div>` : ""}
         ${p.memory ? `<div class="memlbl">${esc(p.optLabel || "Пам'ять")}</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
         <div class="desc">${esc(p.description)}</div>
         <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? `<span class="to-order" style="color:var(--muted,#8a8a8a);font-size:15px;font-weight:600">Ціну та терміни підкаже менеджер</span>` : fmt(pr)}</div>`;
