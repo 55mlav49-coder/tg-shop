@@ -287,6 +287,7 @@
   .spec-table tr:last-child td { border-bottom: 0; }
   .spec-table .price-row td { background: #1f1f22; font-weight: 800; color: #fff; }
 </style>
+<script data-goatcounter="https://knopkastore.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -568,6 +569,7 @@
     KnopkaWheel.drawTo(el.querySelector("canvas"));
   }
   function spinFromHome() {
+    gc("🎡 Колесо (головна)");
     KnopkaWheel.open({ title: "🎄 Новорічне колесо", subtitle: "Крутніть колесо — подарунок додасться<br>до вашого замовлення 🎁",
       button: "Обрати техніку", note: "Подарунок автоматично додасться до замовлення.<br>Менеджер підтвердить його при оформленні." })
       .then((p) => { if (p) { wheelPrize = p; renderPromo(); go("catalog"); } else KnopkaWheel.getSaved().then((s) => { if (s) { wheelPrize = s; renderPromo(); } }); });
@@ -689,9 +691,12 @@
   }
 
   // ---------- sheet ----------
+  const GCP = location.pathname.includes("/laptops/") ? "Ноутбуки-магазин: " : "";
+  const gc = (n) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: GCP + n, title: GCP + n, event: true }); } catch (e) {} };
   function openSheet(v, arg) {
     if (v === "checkout" || v === "product" || v === "cart") readForm();
     sheet = v; sheetArg = arg; renderSheet();
+    if (v === "product" && !(gc.l === arg && Date.now() - gc.t < 5000)) { gc.l = arg; gc.t = Date.now(); const _p = byId(arg); if (_p) gc("Товар — " + _p.name); }
     $("overlay").classList.add("on"); $("sheet").classList.add("on");
     $("sheetBody").scrollTop = 0;
     if (tg) tg.BackButton.show();
@@ -785,10 +790,12 @@
 
     // 🎡 колесо бонусів: спочатку крутимо, потім надсилаємо замовлення
     if (promoOn() && !wheelPrize) {
+      gc("🎡 Колесо (при замовленні)");
       KnopkaWheel.open().then((p) => { if (p) { wheelPrize = p; submit(); } });
       return;
     }
     if (wheelPrize) order.bonus = `${wheelPrize.label} (код ${wheelPrize.code})`;
+    gc("✅ Замовлення відправлено");
     const doneWheel = () => { if (window.KnopkaWheel) KnopkaWheel.consume(); wheelPrize = null; };
 
     // sendData работает, только если магазин открыт reply-кнопкой бота (initData пустой)
@@ -814,8 +821,9 @@
     if (!t) return;
     const d = t.dataset;
     if (d.mem) { selMem[sheetArg] = d.mem; haptic(); return renderSheet(); }
+    if (d.ask) gc("Купити під замовлення");
     if (d.ask) { e.stopPropagation(); return askManager(d.ask); }
-    if (d.add) { e.stopPropagation(); return setQty(d.add, 1); }
+    if (d.add) { e.stopPropagation(); gc("Додали в кошик"); return setQty(d.add, 1); }
     if (d.plus) { e.stopPropagation(); return setQty(d.plus, (cart[d.plus] || 0) + 1); }
     if (d.minus) { e.stopPropagation(); return setQty(d.minus, (cart[d.minus] || 0) - 1); }
     if (d.fav) { e.stopPropagation(); return toggleFav(+d.fav); }
