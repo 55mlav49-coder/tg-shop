@@ -10,14 +10,14 @@
 <script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>');</script>
 <style>
   :root {
-    --bg: #05070c;
-    --card: #0d111b;
-    --card2: #151b2a;
-    --line: rgba(0,229,255,.14);
-    --text: #ffffff;
-    --hint: #8a8a8a;
-    --accent: #00e5ff;
-    --on-accent: #00131a;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --card2: #f2f3f5;
+    --line: rgba(0,0,0,.09);
+    --text: #1d1d1f;
+    --hint: #6e6e73;
+    --accent: #e8711a;
+    --on-accent: #ffffff;
     --danger: #ffffff;
     --ok: #34d058;
     --r: 20px;
@@ -281,10 +281,50 @@
   .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px); transform: translateX(-50%) translateY(20px); opacity: 0;
     background: #fff; color: #000; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 14px; z-index: 40; transition: all .2s; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-  /* KN Laptops: неоновий ігровий стиль */
-  body { background: radial-gradient(120% 60% at 50% -10%, rgba(0,229,255,.12), transparent 60%), var(--bg); }
-  .card, .tile, .banner { box-shadow: 0 0 0 1px rgba(0,229,255,.10), 0 8px 30px rgba(0,229,255,.05); }
-  .btn, .add, .go { background: linear-gradient(135deg, #00e5ff, #7c4dff) !important; color: #001018 !important; }
+  /* KN Laptops: світла тема як у прикладі */
+  body { background: var(--bg); color: var(--text); }
+  header { background: rgba(255,255,255,.92) !important; border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+  header .logo { position: static; transform: none; }
+  .logo .shop-title { color: var(--accent); font-family: "Manrope", sans-serif; font-weight: 800; font-size: 15px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+  .card, .tile, .banner, .ny, .sheet, .sheet-body { box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .btn, .add, .go { background: var(--accent) !important; color: #fff !important; }
+  .ny { background: linear-gradient(160deg, #fff, #fff4ec) !important; border-color: var(--line) !important; }
+  .ny p { color: var(--hint) !important; } .ny .won { color: var(--text); }
+  .gal-wrap { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; }
+  .gal-wrap .gallery { margin: 0; background: #fff; }
+  .gal-wrap .gallery { gap: 0 !important; border-radius: 16px 16px 0 0; }
+  .gal-wrap .gallery .pic { background: #fff; flex: 0 0 100% !important; width: 100%; margin: 0 !important; border: 0 !important; border-radius: 0; box-shadow: none; }
+  .gal-wrap .gallery .pic img { object-fit: contain; }
+  .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.9); color: #8e8e93; font-size: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.12); z-index: 2; }
+  .gal-arrow.l { left: 8px; } .gal-arrow.r { right: 8px; }
+  .gal-dots { display: flex; justify-content: center; gap: 6px; padding: 8px 0 10px; }
+  .gal-dots i { width: 7px; height: 7px; border-radius: 50%; background: #d1d1d6; }
+  .gal-dots i.on { background: var(--accent); }
+  .addr { text-align: center; font-weight: 700; font-size: 14px; line-height: 1.4; padding: 4px 0 14px; white-space: pre-line; }
+  .spec-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 6px 0 14px; font-size: 14px; }
+  .spec-table th, .spec-table td { padding: 11px 10px; text-align: center; border-bottom: 1px solid var(--line); }
+  .spec-table td + td { border-left: 1px solid var(--line); }
+  .spec-table th { background: #f2f2f4; font-weight: 800; line-height: 1.35; }
+  .spec-table tr:last-child td { border-bottom: 0; }
+  .spec-table .price-row td { background: #f2f2f4; font-weight: 800; }
+  /* світла тема: решта елементів */
+  .sheet { background: #ffffff !important; color: var(--text); }
+  nav { background: rgba(255,255,255,.95) !important; }
+  .banner { background: linear-gradient(135deg, #fff 0%, #fff3ea 100%) !important; color: var(--text); }
+  .banner p, .banner .t { color: var(--hint) !important; }
+  .banner .bg-emoji { filter: none; opacity: .9; }
+  .tile .ic { background: #fff3ea; filter: none; }
+  .fav { background: rgba(255,255,255,.9); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .pcnt, .cnt, .tag.sale { background: var(--accent); }
+  .overlay { background: rgba(0,0,0,.35); }
+  header .pill { white-space: nowrap; }
+  header { justify-content: space-between; }
+  header .logo { min-width: 0; overflow: hidden; }
+  .logo .shop-title { overflow: hidden; text-overflow: ellipsis; display: block; }
+  @media (max-width: 400px) { .logo .shop-title { font-size: 13.5px; } }
+  .spec-table td { background: #fff; color: var(--text); }
+  .spec-table { background: #fff; }
   /* KN Laptops: шрифти — Unbounded для заголовків і цін, Manrope для тексту */
   body, button, input, textarea, select { font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   #logo, .h h2, .banner h3, .ny h3, .sheet h2, .big-price, .price, .kw-h, .kw-res .p, h1, h2, h3 {
@@ -472,7 +512,7 @@
   const nm = esc(S.name); const sp = nm.lastIndexOf(" ");
   const logoMark = !S.logo ? esc(S.name.trim()[0] || "★") : /^(https?:|\.|\/)|\.(png|jpe?g|webp|svg)$/i.test(S.logo) ? `<img src="${esc(S.logo)}" alt="">` : esc(S.logo);
   $("logo").innerHTML = S.logoWide ? `<img class="logo-wide" src="${esc(S.logoWide)}" alt="${nm}">`
-    : `<span class="logo-mark">${logoMark}</span><span>${sp > 0 ? nm.slice(0, sp) + " <b>" + nm.slice(sp + 1) + "</b>" : nm}</span>`;
+    : S.headerText ? `<span class="shop-title">${esc(S.headerText)}</span>` : `<span class="logo-mark">${logoMark}</span><span>${sp > 0 ? nm.slice(0, sp) + " <b>" + nm.slice(sp + 1) + "</b>" : nm}</span>`;
   document.title = S.name;
 
   // ---------- state ----------
@@ -728,8 +768,10 @@
       const key = p.memory ? `${p.id}|${sel}` : String(p.id);
       const pr = p.memory ? unitPrice(p, sel) : p.price;
       B.innerHTML = `
-        <div class="gallery">${im.length ? im.map((u) => `<div class="pic"><img src="${esc(u)}" alt=""></div>`).join("") : pic(p)}</div>
-        ${im.length > 1 ? `<div class="note" style="text-align:center;margin:-6px 0 12px">← гортайте фото (${im.length}) →</div>` : ""}
+        <div class="gal-wrap"><div class="gallery" id="gal">${im.length ? im.map((u) => `<div class="pic"><img src="${esc(u)}" alt=""></div>`).join("") : pic(p)}</div>
+          ${im.length > 1 ? `<button class="gal-arrow l" data-gal="-1">‹</button><button class="gal-arrow r" data-gal="1">›</button><div class="gal-dots">${im.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>
+        ${S.address ? `<div class="addr">${esc(S.address)}</div>` : ""}
+        ${p.table ? `<table class="spec-table">${p.title ? `<tr><th colspan="2">${esc(p.title)}</th></tr>` : ""}${p.table.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}${pr != null ? `<tr class="price-row"><td colspan="2">Ціна: ${fmt(pr)}</td></tr>` : ""}</table>` : ""}
         <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
         <div class="specs" style="font-size:14px">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
@@ -823,10 +865,11 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-ask],[data-grp],[data-grpback],[data-fclear],[data-fmem],[data-fsize],[data-link],[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
+    const t = e.target.closest("[data-gal],[data-ask],[data-grp],[data-grpback],[data-fclear],[data-fmem],[data-fsize],[data-link],[data-mem],[data-add],[data-plus],[data-minus],[data-fav],[data-open],[data-tab],[data-go],[data-cat],[data-chip],[data-sub],[data-banner],[data-seg],[data-act]");
     if (!t) return;
     const d = t.dataset;
     if (d.mem) { selMem[sheetArg] = d.mem; haptic(); return renderSheet(); }
+    if (d.gal) { const g = $("gal"); if (g) g.scrollBy({ left: (+d.gal) * g.clientWidth, behavior: "smooth" }); return; }
     if (d.ask) { e.stopPropagation(); return askManager(d.ask); }
     if (d.add) { e.stopPropagation(); return setQty(d.add, 1); }
     if (d.plus) { e.stopPropagation(); return setQty(d.plus, (cart[d.plus] || 0) + 1); }
@@ -872,6 +915,11 @@
 
   renderBanners(); renderInfo(); refresh();
 })();
+</script>
+<script>
+  // крапки під галереєю
+  document.addEventListener("scroll", (e) => { const g = e.target; if (!g || g.id !== "gal") return;
+    const i = Math.round(g.scrollLeft / g.clientWidth); g.parentNode.querySelectorAll(".gal-dots i").forEach((d, k) => d.classList.toggle("on", k === i)); }, true);
 </script>
 </body>
 </html>

@@ -3,11 +3,12 @@
 // ============================================================
 
 const SHOP = {
-  name: "KN Laptops",
+  name: "Knopka Store UA",
+  headerText: "Knopka Store UA - Ноутбуки в наявності",   // напис у шапці
   logoWide: "",        // логотип у шапці
   logo: "💻",            // маленький значок
-  accent: "#00e5ff",           // головний колір кнопок
-  currency: "₴",
+  accent: "#e8711a",           // головний колір кнопок
+  currency: "грн",
   managerUsername: "kn_store_lop",   // ваш Telegram без @
   fast: { title: "Забрати сьогодні в Києві", text: "Відправка по Україні в день замовлення" },  // плашка ⚡ у товарів з ціною (title: "" — вимкнути)
 
@@ -23,7 +24,7 @@ const SHOP = {
   delivery: "Нова Пошта по всій Україні — 1–2 дні.\nСамовивіз у Києві.",
   payment: "Готівка, карта, накладений платіж.\nОплата частинами.",
   schedule: "Щодня 10:00 – 20:00",
-  address: "",                 // напр. "Київ, вул. Хрещатик, 1" (порожньо = не показувати)
+  address: "м. Київ, вул. Велика Васильківська, 143/2\nТЦ “Інтервал-Плаза”",                 // напр. "Київ, вул. Хрещатик, 1" (порожньо = не показувати)
 
   // ---------- ПОСИЛАННЯ (порожній url = кнопка не показується) ----------
   links: [
@@ -71,4 +72,10 @@ const SERIES_ORDER = [];
 // ТОВАРИ: { "id": 1, "category": "Ігрові", "series": "ASUS ROG Zephyrus G16", "name": "...", "price": 99999, "oldPrice": null, "images": ["фото.webp"], "specs": "RTX 5080 • 32GB • 1TB", "description": "..." }
 // price: null = "Купити під замовлення"
 const PRODUCTS = [
+  { "id": 1, "category": "Ігрові", "series": "ASUS ROG Zephyrus G16", "name": "ASUS ROG Zephyrus G16 (2025) RTX 5080", "price": 180000, "oldPrice": null, "hit": true,
+    "images": ["zephyrus-g16-1.webp", "zephyrus-g16-3.webp", "zephyrus-g16-2.webp"],
+    "specs": "16\" OLED 240 Гц • Core Ultra 9 285H • RTX 5080 • 32 ГБ",
+    "title": "Флагманський ігровий ноутбук 16\" — ASUS ROG Zephyrus G16 + RTX 5080",
+    "table": [["Екран", "16\" OLED, 2560×1600, 240 Гц"], ["Процесор", "Intel Core Ultra 9 285H"], ["Відеокарта", "NVIDIA GeForce RTX 5080"], ["Оперативна пам'ять", "32 ГБ"]],
+    "description": "Новий, запакований. Офіційна гарантія." },
 ];
