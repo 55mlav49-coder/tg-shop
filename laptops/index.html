@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <title>Магазин</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>');</script>
@@ -283,6 +285,19 @@
   body { background: radial-gradient(120% 60% at 50% -10%, rgba(0,229,255,.12), transparent 60%), var(--bg); }
   .card, .tile, .banner { box-shadow: 0 0 0 1px rgba(0,229,255,.10), 0 8px 30px rgba(0,229,255,.05); }
   .btn, .add, .go { background: linear-gradient(135deg, #00e5ff, #7c4dff) !important; color: #001018 !important; }
+  /* KN Laptops: шрифти — Unbounded для заголовків і цін, Manrope для тексту */
+  body, button, input, textarea, select { font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #logo, .h h2, .banner h3, .ny h3, .sheet h2, .big-price, .price, .kw-h, .kw-res .p, h1, h2, h3 {
+    font-family: "Unbounded", "Manrope", sans-serif; letter-spacing: -0.01em; }
+  .h h2 { font-size: 19px; font-weight: 700; }
+  .banner h3 { font-size: 21px; font-weight: 700; line-height: 1.15; }
+  .ny h3 { font-size: 19px; font-weight: 700; }
+  .sheet h2 { font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .big-price { font-size: 25px; font-weight: 700; }
+  .price { font-size: 14px; font-weight: 600; }
+  .name { font-weight: 700; letter-spacing: -0.005em; }
+  .specs, .desc, .note, p { font-weight: 500; }
+  .btn, .go, .kw-btn { font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: .01em; }
 </style>
 </head>
 <body>

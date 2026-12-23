@@ -62,7 +62,7 @@
   const css = `
   .kw-ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));
-    opacity:0;transition:opacity .25s;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+    opacity:0;transition:opacity .25s;color:#fff;font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   .kw-ov.on{opacity:1}
   .kw-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:#111;border:1px solid rgba(255,255,255,.08);color:#fff;font-size:20px}
   .kw-h{font-size:24px;font-weight:800;text-align:center;letter-spacing:-.3px;margin:0 0 6px}
@@ -92,7 +92,7 @@
   // секторы: кожен приз повторюється, щоб секторів було парно і ≥ 8 (чорний/білий чергуються)
   const REP = (() => { const n = PRIZES.length; let r = n < 8 ? Math.ceil(8 / n) : 1; if ((n * r) % 2) r++; return r; })();
   const SEGS = Array.from({ length: PRIZES.length * REP }, (_, j) => j % PRIZES.length);
-  const FONT = (px) => `800 ${px}px -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,sans-serif`;
+  const FONT = (px) => `700 ${px}px "Manrope",-apple-system,BlinkMacSystemFont,Roboto,sans-serif`;
   const lines = (p) => String(p.short || p.label).split("\n");
 
   function draw(cv, rot) {
