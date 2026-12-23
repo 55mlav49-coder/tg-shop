@@ -136,6 +136,11 @@
   .row { margin-top: auto; padding-top: 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
   .price { font-weight: 800; font-size: 15px; white-space: nowrap; }
   .old { display: block; font-size: 11px; color: var(--hint); text-decoration: line-through; font-weight: 500; }
+  .oldrow { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .oldrow .old { display: inline; margin: 0; }
+  .disc { background: rgba(255,69,58,.16); color: #ff453a; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+  .big-price .oldrow .old { font-size: 15px; }
+  .big-price .oldrow .disc { font-size: 13px; }
   .add { width: 34px; height: 34px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 20px; flex-shrink: 0; }
   .qty { display: flex; align-items: center; background: var(--card2); border-radius: 11px; }
   .qty button { width: 28px; height: 34px; font-size: 18px; color: var(--accent); }
@@ -371,6 +376,7 @@
       const col = typeof c === "string" ? { name: c } : c;
       const memory = Object.entries(m.memory || {}).map(([size, price]) => ({ size, price: col.prices && size in col.prices ? col.prices[size] : price }));
       Object.entries(col.prices || {}).forEach(([size, price]) => { if (!memory.some((x) => x.size === size)) memory.push({ size, price }); });
+      memory.forEach((x) => { const o = col.old && col.old[x.size]; if (o != null && x.price != null && o > x.price) x.old = o; });
       const mo = (z) => { const x = /(\d+)\s*(GB|TB)/i.exec(z); return x ? (+x[1]) * (x[2].toUpperCase() === "TB" ? 1024 : 1) : 1e9; };
       if (!m.unit) memory.sort((a, b) => (a.size.includes("eSIM") - b.size.includes("eSIM")) || (mo(a.size) - mo(b.size)));
       add.push({ id: col.id || nid++, category: m.category || "iPhone", series: m.series, name: `${m.series} ${col.name}`, color: col.name, memory,
@@ -428,6 +434,10 @@
     const text = `Вітаю! Хочу купити під замовлення:\n${p.name}${mem ? " " + mem : ""}\nПідкажіть, будь ласка, ціну та терміни.`;
     haptic(); openLink(`https://t.me/${S.managerUsername}?text=${encodeURIComponent(text)}`);
   }
+  // стара (закреслена) ціна: для варіантів пам'яті — m.old, для звичайних товарів — oldPrice
+  const oldOf = (p, mem) => { if (p.memory) { const m = p.memory.find((x) => x.size === mem); return m && m.old > m.price ? m.old : null; } return p.oldPrice > p.price ? p.oldPrice : null; };
+  const cheapest = (p) => p.memory ? p.memory.filter((m) => m.price != null).sort((a, b) => a.price - b.price)[0] : null;
+  const oldRow = (o, pr) => o && pr != null && o > pr ? `<div class="oldrow"><span class="old">${fmt(o)}</span><span class="disc">−${fmt(o - pr)}</span></div>` : "";
   const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
@@ -486,10 +496,10 @@
              : `<button class="add" data-add="${p.id}">+</button>`;
   }
   function card(p) {
-    const sale = p.oldPrice && p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    const cm = cheapest(p), cOld = p.memory ? (cm ? oldOf(p, cm.size) : null) : oldOf(p), cPr = p.memory ? (cm ? cm.price : null) : p.price;
     return `<div class="card" data-open="${p.id}">
       <div style="position:relative">${pic(p)}
-        <div class="tags">${p.hit ? `<span class="tag hit">Хіт</span>` : ""}${p.isNew ? `<span class="tag new">New</span>` : ""}${sale ? `<span class="tag sale">−${sale}%</span>` : ""}</div>
+        <div class="tags">${p.hit ? `<span class="tag hit">Хіт</span>` : ""}${p.isNew ? `<span class="tag new">New</span>` : ""}</div>
         <button class="fav" data-fav="${p.id}">${favs.includes(p.id) ? "♥" : "♡"}</button>
       </div>
       <div class="info">
@@ -497,7 +507,7 @@
         <div class="specs">${esc(p.specs)}</div>
         <div class="stock ${p.inStock === false ? "out" : ""}">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
         ${fastTag(p)}
-        <div class="row"><div class="price">${sale ? `<span class="old">${fmt(p.oldPrice)}</span>` : ""}${priceText(p)}</div>${controls(p)}</div>
+        <div class="row"><div class="price">${oldRow(cOld, cPr)}${priceText(p)}</div>${controls(p)}</div>
       </div></div>`;
   }
   const isImg = (v) => typeof v === "string" && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
@@ -692,7 +702,6 @@
     const B = $("sheetBody"), F = $("sheetFoot");
     if (sheet === "product") {
       const p = byId(sheetArg); const im = imgs(p);
-      const sale = !p.memory && p.oldPrice && p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
       const sel = p.memory ? (selMem[p.id] || p.memory[0].size) : null;
       const key = p.memory ? `${p.id}|${sel}` : String(p.id);
       const pr = p.memory ? unitPrice(p, sel) : p.price;
@@ -705,7 +714,7 @@
         ${FAST.title && p.inStock !== false && pr != null ? `<div class="fast-box"><div class="ic">⚡</div><div><b>${esc(FAST.title)}</b><span>${esc(FAST.text)}</span></div></div>` : ""}
         ${p.memory ? `<div class="memlbl">${esc(p.optLabel || "Пам'ять")}</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
         <div class="desc">${esc(p.description)}</div>
-        <div class="big-price">${sale ? `<span class="old" style="font-size:15px">${fmt(p.oldPrice)}</span>` : ""}${pr == null ? `<span class="to-order" style="color:var(--muted,#8a8a8a);font-size:15px;font-weight:600">Ціну та терміни підкаже менеджер</span>` : fmt(pr)}</div>`;
+        <div class="big-price">${pr != null ? oldRow(oldOf(p, sel), pr) : ""}${pr == null ? `<span class="to-order" style="color:var(--muted,#8a8a8a);font-size:15px;font-weight:600">Ціну та терміни підкаже менеджер</span>` : fmt(pr)}</div>`;
       const q = cart[key] || 0;
       F.innerHTML = `<div style="display:flex;gap:10px">
         <button class="btn ghost" style="width:58px;flex-shrink:0" data-fav="${p.id}" style="font-size:22px">${favs.includes(p.id) ? "♥" : "♡"}</button>
