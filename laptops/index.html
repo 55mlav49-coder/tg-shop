@@ -342,6 +342,7 @@
   .specs, .desc, .note, p { font-weight: 500; }
   .btn, .go, .kw-btn { font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: .01em; }
   .desc { color: #3a3a3c !important; }
+  .pic { background: #fff !important; }
 </style>
 </head>
 <body>
@@ -503,7 +504,9 @@
   const oldRow = (o, pr) => o && pr != null && o > pr ? `<div class="oldrow"><span class="old">${fmt(o)}</span><span class="disc">−${fmt(o - pr)}</span></div>` : "";
   const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
-  const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
+  const PH = "placeholder.webp";
+  const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : [PH]);
+  document.addEventListener("error", (e) => { const t = e.target; if (t && t.tagName === "IMG" && !t.dataset.ph) { t.dataset.ph = "1"; t.src = PH; } }, true);
   const pic = (p, cls = "") => { const i = imgs(p)[0]; return `<div class="pic ${cls} ${i ? "" : "emo"}">${i ? `<img src="${esc(i)}" alt="" loading="lazy">` : esc(p.emoji || "📦")}</div>`; };
   const openLink = (l) => inTG ? (/^https:\/\/t\.me\//.test(l) ? tg.openTelegramLink(l) : tg.openLink(l)) : window.open(l, "_blank");
   const haptic = (t = "light") => { try { tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
