@@ -279,6 +279,13 @@
   .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px); transform: translateX(-50%) translateY(20px); opacity: 0;
     background: #fff; color: #000; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 14px; z-index: 40; transition: all .2s; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .spec-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; overflow: hidden; margin: 12px 0 4px; font-size: 14px; }
+  .spec-table th, .spec-table td { padding: 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .spec-table td + td { border-left: 1px solid rgba(255,255,255,.08); }
+  .spec-table th { background: #1f1f22; font-weight: 800; line-height: 1.35; }
+  .spec-table td:first-child { color: #a1a1a6; }
+  .spec-table tr:last-child td { border-bottom: 0; }
+  .spec-table .price-row td { background: #1f1f22; font-weight: 800; color: #fff; }
 </style>
 </head>
 <body>
@@ -441,6 +448,7 @@
   const unitPrice = (p, mem) => p.memory ? ((p.memory.find((m) => m.size === mem) || {}).price ?? null) : p.price;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const imgs = (p) => (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []);
+  document.addEventListener("error", (e) => { const t = e.target; if (t && t.tagName === "IMG" && !t.dataset.ph && /^https?:/.test(t.getAttribute("src") || "")) { t.dataset.ph = "1"; t.src = "placeholder-laptop.webp"; } }, true);
   const pic = (p, cls = "") => { const i = imgs(p)[0]; return `<div class="pic ${cls} ${i ? "" : "emo"}">${i ? `<img src="${esc(i)}" alt="" loading="lazy">` : esc(p.emoji || "📦")}</div>`; };
   const openLink = (l) => inTG ? (/^https:\/\/t\.me\//.test(l) ? tg.openTelegramLink(l) : tg.openLink(l)) : window.open(l, "_blank");
   const haptic = (t = "light") => { try { tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
@@ -713,6 +721,7 @@
         <div class="stock ${p.inStock === false ? "out" : ""}" style="margin-top:8px;font-size:13px">${p.inStock === false ? "Під замовлення" : "● В наявності"}</div>
         ${FAST.title && p.inStock !== false && pr != null ? `<div class="fast-box"><div class="ic">⚡</div><div><b>${esc(FAST.title)}</b><span>${esc(FAST.text)}</span></div></div>` : ""}
         ${p.memory ? `<div class="memlbl">${esc(p.optLabel || "Пам'ять")}</div><div class="mem">${p.memory.map((m) => `<button data-mem="${esc(m.size)}" class="${m.size === sel ? "on" : ""}">${esc(m.size)}</button>`).join("")}</div>` : ""}
+        ${p.table && p.table.length ? `<table class="spec-table">${p.title ? `<tr><th colspan="2">${esc(p.title)}</th></tr>` : ""}${p.table.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}${pr != null ? `<tr class="price-row"><td colspan="2">Ціна: ${fmt(pr)}</td></tr>` : ""}</table>` : ""}
         <div class="desc">${esc(p.description)}</div>
         <div class="big-price">${pr != null ? oldRow(oldOf(p, sel), pr) : ""}${pr == null ? `<span class="to-order" style="color:var(--muted,#8a8a8a);font-size:15px;font-weight:600">Ціну та терміни підкаже менеджер</span>` : fmt(pr)}</div>`;
       const q = cart[key] || 0;
