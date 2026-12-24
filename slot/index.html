@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>Барабан 5×5</title>
+<title>Нехай щастить</title>
 <meta name="claude:search" content="A slot game run by one host in black-and-white Knopka Store style. iPhone photos drop into a 5 by 5 grid; 8 or more alike anywhere pay, burst and new ones tumble in, as in Sweet Bonanza. Three shop logos open free spins with multipliers. The host types a nickname, spins 5 times, and opens a player\'s card from the top-10 to exchange points for spins or gifts. No money. Слот, крупье, бонуска, бонанза.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
@@ -179,7 +179,7 @@ const PHOTOS = {
 };
 {
 const T = {
- ru:{title:'Барабан 5×5',nameLabel:'Ник игрока',ph:'Например, Марина',spin:'Крутить',more:'Взять ещё за очки',left:'Прокруты',score:'Очки',place:'Место',rules:'Правила и выплаты',on:'Звук: вкл',off:'Звук: выкл',
+ ru:{title:'Нехай щастить',nameLabel:'Ник игрока',ph:'Например, Марина',spin:'Крутить',more:'Взять ещё за очки',left:'Прокруты',score:'Очки',place:'Место',rules:'Правила и выплаты',on:'Звук: вкл',off:'Звук: выкл',
   topBtn:'Топ-10',topH:'Топ-10 по очкам',topNote:'Нажмите на ник, чтобы взять что-то за очки. Потраченные очки снимаются.',topEmpty:'Пока никого. Впишите ник и крутите!',rest:n=>`Остальные игроки (${n})`,close:'Закрыть',
   pick:'Выбрать для игры',give:n=>`Дать ещё ${n} прокрутов бесплатно`,shopH:'Взять за очки',need2:n=>`Не хватает ${n}`,ask:(w,n,p)=>`${w}: ${n} за ${p} очков?`,yes:'Взять',no:'Отмена',hist:'Уже взято',undo:'Отменить',undoQ:n=>`Отменить «${n}» и вернуть очки?`,undoYes:'Вернуть очки',bought:n=>`Готово: ${n}`,given:n=>`Добавлено прокрутов: ${n}`,back:'Очки вернулись',cant:'Не отменить: эти прокруты уже сыграны',
   del:'Удалить игрока',delQ:n=>`Удалить игрока ${n} вместе с очками?`,delYes:'Удалить',
@@ -187,7 +187,7 @@ const T = {
   hello:'Впишите ник и крутите',need:'Сначала впишите ник',go:n=>`Удачи, ${n}!`,lose:'Мимо',win:p=>`+${p} очков`,none:n=>`${n}: прокруты кончились`,
   bonus:'Бонуска!',bText:m=>`бесплатных прокрутов. Ловите множители до ×${m}`,start:'Погнали',free:(i,n)=>`Бонуска: ${i} из ${n}`,end:'Итог бонуски',pts:'очков',take:'Забрать',
   r:c=>`На одного человека даётся ${c.spins} прокрутов. Очки дают 8 и больше одинаковых телефонов в любом месте поля. Выигравшие телефоны лопаются, сверху падают новые, и это повторяется, пока есть выигрыш. Три логотипа Knopka Store открывают ${c.bonusSpins} бесплатных прокрутов. В них падают множители до ×${Math.max(...c.multipliers.map(m=>m[0]))}: они складываются и умножают выигрыш этого прокрута. Шанс бонуски: ${Math.round(c.bonusChance*100)}% за прокрут. Игра бесплатная: очки нельзя купить или вывести деньгами.`},
- uk:{title:'Барабан 5×5',nameLabel:'Нік гравця',ph:'Наприклад, Марина',spin:'Крутити',more:'Взяти ще за очки',left:'Прокрути',score:'Очки',place:'Місце',rules:'Правила та виплати',on:'Звук: увімк',off:'Звук: вимк',
+ uk:{title:'Нехай щастить',nameLabel:'Нік гравця',ph:'Наприклад, Марина',spin:'Крутити',more:'Взяти ще за очки',left:'Прокрути',score:'Очки',place:'Місце',rules:'Правила та виплати',on:'Звук: увімк',off:'Звук: вимк',
   topBtn:'Топ-10',topH:'Топ-10 за очками',topNote:'Натисніть на нік, щоб узяти щось за очки. Витрачені очки знімаються.',topEmpty:'Поки нікого. Впишіть нік і крутіть!',rest:n=>`Інші гравці (${n})`,close:'Закрити',
   pick:'Вибрати для гри',give:n=>`Дати ще ${n} прокрутів безкоштовно`,shopH:'Взяти за очки',need2:n=>`Не вистачає ${n}`,ask:(w,n,p)=>`${w}: ${n} за ${p} очок?`,yes:'Взяти',no:'Скасувати',hist:'Вже взято',undo:'Скасувати',undoQ:n=>`Скасувати «${n}» і повернути очки?`,undoYes:'Повернути очки',bought:n=>`Готово: ${n}`,given:n=>`Додано прокрутів: ${n}`,back:'Очки повернулися',cant:'Не скасувати: ці прокрути вже зіграно',
   del:'Видалити гравця',delQ:n=>`Видалити гравця ${n} разом з очками?`,delYes:'Видалити',
