@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <title>Барабан 5×5</title>
@@ -140,7 +140,7 @@ textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:1
 <script>
 /* ================== НАСТРОЙКИ — меняйте только здесь ================== */
 const CONFIG = {
-  lang: 'auto',          // 'auto' — по языку Telegram, либо 'ru' / 'uk'
+  lang: 'uk',            // 'uk' — украинский, 'ru' — русский, 'auto' — по языку Telegram
   spins: 5,              // прокрутов даётся на одного человека
   bonusChance: 0.10,     // шанс бонуски за прокрут: 0.10 = 10%
   bonusSpins: 5,         // бесплатных прокрутов в бонуске
@@ -180,7 +180,7 @@ const PHOTOS = {
 {
 const T = {
  ru:{title:'Барабан 5×5',nameLabel:'Ник игрока',ph:'Например, Марина',spin:'Крутить',more:'Взять ещё за очки',left:'Прокруты',score:'Очки',place:'Место',rules:'Правила и выплаты',on:'Звук: вкл',off:'Звук: выкл',
-  topBtn:'Топ-10',topH:'Топ-10 по очкам',topNote:'Нажмите на ник, чтобы взять что-то за очки. Покупки место не снижают.',topEmpty:'Пока никого. Впишите ник и крутите!',rest:n=>`Остальные игроки (${n})`,close:'Закрыть',
+  topBtn:'Топ-10',topH:'Топ-10 по очкам',topNote:'Нажмите на ник, чтобы взять что-то за очки. Потраченные очки снимаются.',topEmpty:'Пока никого. Впишите ник и крутите!',rest:n=>`Остальные игроки (${n})`,close:'Закрыть',
   pick:'Выбрать для игры',give:n=>`Дать ещё ${n} прокрутов бесплатно`,shopH:'Взять за очки',need2:n=>`Не хватает ${n}`,ask:(w,n,p)=>`${w}: ${n} за ${p} очков?`,yes:'Взять',no:'Отмена',hist:'Уже взято',undo:'Отменить',undoQ:n=>`Отменить «${n}» и вернуть очки?`,undoYes:'Вернуть очки',bought:n=>`Готово: ${n}`,given:n=>`Добавлено прокрутов: ${n}`,back:'Очки вернулись',cant:'Не отменить: эти прокруты уже сыграны',
   del:'Удалить игрока',delQ:n=>`Удалить игрока ${n} вместе с очками?`,delYes:'Удалить',
   data:'Копия данных',dataNote:'В Telegram игроки и очки сохраняются в облаке вашего аккаунта, в обычном браузере только на этом устройстве. Копию на всякий случай держите в «Избранном».',cloudOk:'Сохранено в облаке Telegram',cloudBad:'Облако Telegram недоступно, данные только на этом устройстве',copy:'Скопировать копию',copied:'Скопировано',noCopy:'Не скопировалось. Выделите текст в поле и скопируйте вручную',paste:'Вставьте сюда сохранённую копию',restore:'Восстановить из копии',badCopy:'Это не похоже на копию',restQ:n=>`Заменить всех игроков копией? В ней игроков: ${n}`,restYes:'Заменить',restored:'Восстановлено',wipe:'Обнулить всех',wipeQ:'Удалить всех игроков и все очки? Без копии их не вернуть.',wipeYes:'Обнулить',
@@ -188,7 +188,7 @@ const T = {
   bonus:'Бонуска!',bText:m=>`бесплатных прокрутов. Ловите множители до ×${m}`,start:'Погнали',free:(i,n)=>`Бонуска: ${i} из ${n}`,end:'Итог бонуски',pts:'очков',take:'Забрать',
   r:c=>`На одного человека даётся ${c.spins} прокрутов. Очки дают 8 и больше одинаковых телефонов в любом месте поля. Выигравшие телефоны лопаются, сверху падают новые, и это повторяется, пока есть выигрыш. Три логотипа Knopka Store открывают ${c.bonusSpins} бесплатных прокрутов. В них падают множители до ×${Math.max(...c.multipliers.map(m=>m[0]))}: они складываются и умножают выигрыш этого прокрута. Шанс бонуски: ${Math.round(c.bonusChance*100)}% за прокрут. Игра бесплатная: очки нельзя купить или вывести деньгами.`},
  uk:{title:'Барабан 5×5',nameLabel:'Нік гравця',ph:'Наприклад, Марина',spin:'Крутити',more:'Взяти ще за очки',left:'Прокрути',score:'Очки',place:'Місце',rules:'Правила та виплати',on:'Звук: увімк',off:'Звук: вимк',
-  topBtn:'Топ-10',topH:'Топ-10 за очками',topNote:'Натисніть на нік, щоб взяти щось за очки. Покупки місце не знижують.',topEmpty:'Поки нікого. Впишіть нік і крутіть!',rest:n=>`Інші гравці (${n})`,close:'Закрити',
+  topBtn:'Топ-10',topH:'Топ-10 за очками',topNote:'Натисніть на нік, щоб узяти щось за очки. Витрачені очки знімаються.',topEmpty:'Поки нікого. Впишіть нік і крутіть!',rest:n=>`Інші гравці (${n})`,close:'Закрити',
   pick:'Вибрати для гри',give:n=>`Дати ще ${n} прокрутів безкоштовно`,shopH:'Взяти за очки',need2:n=>`Не вистачає ${n}`,ask:(w,n,p)=>`${w}: ${n} за ${p} очок?`,yes:'Взяти',no:'Скасувати',hist:'Вже взято',undo:'Скасувати',undoQ:n=>`Скасувати «${n}» і повернути очки?`,undoYes:'Повернути очки',bought:n=>`Готово: ${n}`,given:n=>`Додано прокрутів: ${n}`,back:'Очки повернулися',cant:'Не скасувати: ці прокрути вже зіграно',
   del:'Видалити гравця',delQ:n=>`Видалити гравця ${n} разом з очками?`,delYes:'Видалити',
   data:'Копія даних',dataNote:'У Telegram гравці та очки зберігаються в хмарі вашого акаунта, у звичайному браузері лише на цьому пристрої. Копію про всяк випадок тримайте у «Збереженому».',cloudOk:'Збережено в хмарі Telegram',cloudBad:'Хмара Telegram недоступна, дані лише на цьому пристрої',copy:'Скопіювати копію',copied:'Скопійовано',noCopy:'Не скопіювалося. Виділіть текст у полі та скопіюйте вручну',paste:'Вставте сюди збережену копію',restore:'Відновити з копії',badCopy:'Це не схоже на копію',restQ:n=>`Замінити всіх гравців копією? У ній гравців: ${n}`,restYes:'Замінити',restored:'Відновлено',wipe:'Обнулити всіх',wipeQ:'Видалити всіх гравців і всі очки? Без копії їх не повернути.',wipeYes:'Обнулити',
@@ -236,8 +236,8 @@ async function cloudLoad(){
 }
 const store=()=>{try{localStorage.setItem('slot5x5-dealer',JSON.stringify({...local,players:Object.values(local.players)}))}catch(e){}};
 const keep=()=>{local.rev=Date.now();store();if(cloud)cloudLater()};
-const rank=()=>Object.values(local.players).sort((a,b)=>b.total-a.total);
-const placeOf=p=>p&&p.total?rank().filter(x=>x.total>p.total).length+1:'–';
+const rank=()=>Object.values(local.players).sort((a,b)=>b.balance-a.balance||b.total-a.total);
+const placeOf=p=>p&&p.balance?rank().filter(x=>x.balance>p.balance).length+1:'–';
 const current=()=>local.players[keyOf($('name').value)];
 const LOGO=document.querySelector('.logo').src;$('dstar').src=LOGO;
 /* ---------- механика: платят одинаковые в любом месте, выигравшие лопаются ---------- */
@@ -319,7 +319,7 @@ async function show(r,pre=''){
 /* ---------- интерфейс ---------- */
 const say=x=>$('msg').textContent=x;
 function sign(run){const el=$('sign'),d=el.firstElementChild,n=(playing||$('name').value).trim()||'5 × 5';el.classList.toggle('run',run&&!calm);d.textContent=run&&!calm?(n+'  •  ').repeat(24):n}
-const row=(p,i)=>`<li><button type="button" data-p="${esc(keyOf(p.name))}" class="${p===current()?'me':''}"><i>${i+1}</i><span>${esc(p.name)}</span><b>${num(p.total)}</b></button></li>`;
+const row=(p,i)=>`<li><button type="button" data-p="${esc(keyOf(p.name))}" class="${p===current()?'me':''}"><i>${i+1}</i><span>${esc(p.name)}</span><b>${num(p.balance)}</b></button></li>`;
 function draw(){
   const p=current(),all=rank();
   $('left').textContent=p?p.left:CONFIG.spins;$('score').textContent=num(p?p.balance:0);$('place').textContent=placeOf(p);
