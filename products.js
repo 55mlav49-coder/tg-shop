@@ -80,9 +80,9 @@ const CATEGORY_ICONS = {
   "Mac": "mba-midnight-photo.webp",
   "AirPods": "airpodspro3-photo.webp",
   "Apple Watch": "ultra4-black-burgundy-photo.webp",
-  "Ігрові ноутбуки": "laptops/zephyrus-g16-1.webp",
-  "Зарядні станції": "https://m.media-amazon.com/images/I/61qMM6iBt3L._AC_.jpg",
-  "Бюджетні ноутбуки": "https://m.media-amazon.com/images/I/71mntaYI+nL._AC_SL1500_.jpg",
+  "Ігрові ноутбуки": "cat-gaming.webp",
+  "Зарядні станції": "cat-ecoflow.webp",
+  "Бюджетні ноутбуки": "cat-budget.webp",
   "Аксесуари": "cat-acc.png",
 };
 
