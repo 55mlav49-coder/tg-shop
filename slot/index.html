@@ -256,7 +256,7 @@ function spin(kind){
   for(;;){
     const by={};f.forEach((col,x)=>col.forEach((s,y)=>{if(PAY[s])(by[s]=by[s]||[]).push([x,y])}));
     const wins=Object.entries(by).filter(([,l])=>l.length>=TIERS[0][0]);
-    const pts=wins.reduce((s,[k,l])=>s+PAY[k][TIERS.findLastIndex(([m])=>l.length>=m)],0),hit=wins.flatMap(([,l])=>l);
+    const pts=wins.reduce((s,[k,l])=>s+PAY[k][TIERS.filter(([m])=>l.length>=m).length-1],0),hit=wins.flatMap(([,l])=>l);
     steps.push({f,pts,hit});if(!pts)break;base+=pts;
     f=f.map((col,x)=>{const left=col.filter((_,y)=>!hit.some(h=>h[0]===x&&h[1]===y));return [...Array.from({length:5-left.length},fresh),...left]});
   }
@@ -311,7 +311,7 @@ async function show(r,pre=''){
     await wait(850);await tumble(s.hit,r.steps[i+1].f);
   }
   if(r.mult>1){
-    const f=r.steps.at(-1).f;light(f.flatMap((c,x)=>c.flatMap((s,y)=>s.x?[[x,y]]:[])));
+    const f=r.steps[r.steps.length-1].f;light(f.flatMap((c,x)=>c.flatMap((s,y)=>s.x?[[x,y]]:[])));
     say(pre+`${got} × ${r.mult} = ${r.sum}`);tune([784,988,1175,1568]);buzz('win');await wait(1500);unlight();
   }
 }
@@ -354,7 +354,7 @@ async function play(){
   }finally{busy=false;playing='';$('name').disabled=false;$('cab').classList.remove('hot');sign(false);draw()}
 }
 async function bonusRound(main,free){
-  const logos=main.steps.at(-1).f.flatMap((c,x)=>c.flatMap((s,y)=>s==='bonus'?[[x,y]]:[]));
+  const logos=main.steps[main.steps.length-1].f.flatMap((c,x)=>c.flatMap((s,y)=>s==='bonus'?[[x,y]]:[]));
   light(logos);say(t.bonus);tune([523,659,784,1047,1319]);buzz('win');$('cab').classList.add('hot');await wait(1500);
   await dialog({h:t.bonus,b:String(free.length),p:t.bText(Math.max(...CONFIG.multipliers.map(m=>m[0]))),btn:t.start,star:true});
   let sum=0;
